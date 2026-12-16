@@ -623,3 +623,27 @@ decisions:
     answer: {choice: mujoco3d, by: claude, at: 2026-11-14, via: chat, note: "lead asked for physics libraries to make the terrain walk more realistic, starting after the layout fix merged"}
     applied_in: [sim/mujoco/terrain.py, sim/mujoco/terrain.yaml, sim/results/l2-terrain.md, docs/3d/assets/sus-m1-terrain-physics.js, sim/scenes3d/sheet_terrain.js, sim/tests/test_terrain_l2.py]
     sources: [cad/links.json, sim/spec/walker_l2.yaml, sim/scenes3d/terrain.yaml, sim/results/l2-terrain.md]
+
+  - id: DQ-030
+    question: Should the level-2 terrain walk use the new balance layer as its controller?
+    context: >-
+      The drafted controller fell on the 0.2 m ledges and on the ±0.12 m rubble, with every torque limit raised too, so the
+      falls were its own and said nothing about CL-05. **With the balance layer every run of the course walks, and 420
+      walks with small random changes to mass, balance point and friction had no fall** (20 per terrain and load: flat, 10°
+      and 20° up, down and across, ledges unloaded, the course's rubble and random rubble of the same height). It re-aims
+      steps to catch the suit, settles the feet on the ground they find, keeps the hips 10 cm lower and limits the
+      joint-speed command. It is given the true body motion, contact forces and ground; sensor noise, delay and mapping
+      error are not modelled. Synthetic, no evidence credit.
+    options:
+      - {key: adopt, title: Use the balance layer in the project's controller, detail: "The course walks, so a fall says more about CL-05 than about the controller. The unloaded walk takes the loaded walk's 0.7 m stride (about 30% slower) except on ledges, and a run takes longer to compute."}
+      - {key: keep, title: Keep the old controller and the layer as a separate study, detail: "No change; ledges and rubble stay falls of the controller."}
+    recommendation: adopt
+    reversibility: easy
+    blocks: [level-2 ledge and rubble runs]
+    gate: G2
+    decider: lead
+    status: applied
+    asked: 2026-12-15
+    answer: {choice: adopt, by: lead, at: 2026-12-15, via: chat, note: "put the balance layer into the real controller"}
+    applied_in: [sim/mujoco/balance.py, sim/mujoco/terrain.py, sim/mujoco/terrain.yaml, sim/results/l2-terrain.md, docs/3d/assets/sus-m1-terrain-physics.js, sim/tests/test_terrain_l2.py]
+    sources: [sim/results/l2-terrain.md, sim/mujoco/terrain.yaml, sim/scenes3d/terrain.yaml]

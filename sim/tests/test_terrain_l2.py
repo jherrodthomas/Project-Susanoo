@@ -9,7 +9,7 @@ from sim.common import ROOT
 try:
     import mujoco
     import numpy as np
-    from sim.mujoco import terrain as T
+    from sim.mujoco import balance as B, terrain as T
     HAVE = True
 except ImportError:          # runs in the CI job that installs sim/mujoco/requirements.txt
     HAVE = False
@@ -88,7 +88,43 @@ class Terrain(unittest.TestCase):
         self.assertTrue(res["walked"], res["fall"])
         self.assertLess(res["tilt_max_deg"], 5)
         x0, x1 = res["frames"][0][0], res["frames"][-1][0]
-        self.assertGreater(x1 - x0, 0.8 * self.p["cfg"]["cycles"] * self.p["walk"]["stride"])
+        stride = T.walk_of(self.p, self.terrains["flat"], False)["stride"]
+        self.assertGreater(x1 - x0, 0.8 * self.p["cfg"]["cycles"] * stride)
+
+    def test_the_gait_is_the_loaded_walk_except_where_it_does_not_fit_the_ledges(self):
+        short, full = self.p["walk"]["loaded"]["stride"], self.p["walk"]["stride"]
+        self.assertEqual({k: T.walk_of(self.p, t, False)["stride"] for k, t in self.terrains.items()},
+                         {k: full if k == "ledges" else short for k in self.terrains})
+
+    def test_ground_heights_of_arrays_are_the_ground(self):
+        x, y = np.linspace(-2, 5, 41), np.linspace(-1.5, 1.5, 41)
+        for t in self.terrains.values():
+            G = T.Ground(t, 0.7)
+            np.testing.assert_allclose(G.heights(x, y), [G(a, b) for a, b in zip(x, y)], atol=1e-12, err_msg=t["key"])
+
+    def test_a_plate_rests_on_the_ground_without_sinking_in(self):
+        """The support solver's plane touches the ground at three or more points around the load and clears the rest."""
+        Q = np.array([(a, b) for a in np.linspace(-0.3, 0.5, 21) for b in np.linspace(-0.2, 0.2, 9)])
+        rng, load = np.random.default_rng(3), (0.05, 1e-4)
+        for _ in range(20):
+            a, b, c = rng.uniform(-3, 3, 3)
+            z = 0.1 * np.sin(5 * a * Q[:, 0] + c) + 0.1 * np.cos(5 * b * Q[:, 1] - c)
+            h, sx, sy = B.rest(Q, z, load)
+            gap = h + sx * Q[:, 0] + sy * Q[:, 1] - z
+            self.assertGreater(gap.min(), -1e-6)
+            self.assertGreaterEqual(B.margin(Q[gap < 1e-6], load), -1e-6)
+
+    def test_support_margin(self):
+        square = [(0, 0), (1, 0), (1, 1), (0, 1), (0.5, 0.5)]
+        self.assertAlmostEqual(B.margin(square, (0.5, 0.3)), 0.3)
+        self.assertAlmostEqual(B.margin(square, (1.2, 0.5)), -0.2)
+        self.assertLess(B.margin([(0, 0), (1, 1)], (0.5, 0.5)), 0)            # a line carries nothing beside it
+
+    def test_rubble_and_side_slope_walk_stay_up(self):
+        """What the balance layer is for: without it the walk falls on the rubble."""
+        for key in ("rubble", "cross20"):
+            res = T.simulate(self.p, self.terrains[key], False)
+            self.assertTrue(res["walked"], (key, res["fall"]))
 
     def test_every_leg_body_carries_cad_parts(self):
         meshes, origins = T.mesh_bodies(self.p)

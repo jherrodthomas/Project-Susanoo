@@ -32,6 +32,7 @@ All terms: [abbreviations and record codes](https://github.com/jherrodthomas/Pro
 
 | Item | Title |
 |---|---|
+| [`balance.py`](balance.py) |  |
 | [`crosscheck.py`](crosscheck.py) |  |
 | [`crosscheck.yaml`](crosscheck.yaml) | Level-1 (sim/plant/walker.py) vs level-2 (sim/mujoco/l2.py) cross-check. Every case runs on both models; the |
 | [`l2.py`](l2.py) |  |

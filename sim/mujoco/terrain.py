@@ -17,13 +17,18 @@ Model (generated from the records, never hand-edited):
   - torque limits, friction and time step: sim/spec/walker_l2.yaml; gait: cad/params/CL-05.yaml walk: at the cycle
     time of sim/spec/walker.yaml; loaded runs carry the CAD's margin-peak load (cad/metrics.json) at its load centre.
 Controller (drafted, I0; settings in sim/mujoco/terrain.yaml):
-  - footholds: each footprint of the gait moved along the walk, at most foothold_shift_m, to where the foot plate bears
-    on the most ground; the foot set level, to the ground under it, or to the terrain's slope, whichever bears most;
+  - gait: the CAD's walk with the hips balance.crouch_m lower; unloaded too it takes the loaded walk's shorter, lower
+    steps, except where those do not divide a ledge run;
+  - footholds: each footprint of the gait moved along the walk, at most foothold_shift_m, to the steadiest support: the
+    foot plate rested on the ground as a rigid plate, and scored by how far its support reaches around the load;
   - walking pattern: the zero-moment point (ZMP) on each stance foot's bearing area, and a centre-of-mass path from
     preview control of the linear inverted pendulum; joint targets from inverse kinematics with the torso level;
-  - joints follow by position servo, with the weight carried by each stance foot as a feed-forward, the torso kept
-    level by the stance hips, and capture-point feedback on the stance ankles; a swinging foot is steered to its
-    target from the torso as it actually is; every torque is clipped to its limit.
+  - balance (sim/mujoco/balance.py): the pattern is corrected as the run goes. Feet settle on the ground they find, a
+    step is re-aimed to catch the suit when its capture point drifts, and weight moves between the feet before the
+    ankles are used;
+  - joints follow by position servo with a limited speed command, with the weight carried by each stance foot as a
+    feed-forward and the torso kept level by the stance hips; every torque is clipped to its limit.
+The controller is given the true body motion, contact forces and ground: no sensor noise, delay or mapping error.
 A fall is attributed by re-running with every limit raised by attribution.boost: if it still falls, the controller
 cannot walk that terrain and the run says nothing about CL-05; if it walks, the joint group whose raised limit alone
 makes it walk is named, with the limit it needs. Synthetic, no evidence credit.
@@ -41,6 +46,7 @@ import mujoco
 import numpy as np
 
 from sim.common import ABOUT, ROOT, SIM, dumps, label_table
+from sim.mujoco.balance import G0, SIDES, Balance, margin, rest
 from sim.mujoco.numerics import run_pinned
 from tools.pdac.load import _read_yaml
 from tools.terms.terms import decorate
@@ -50,10 +56,8 @@ OUT_JSON = ROOT / "sim" / "results" / "l2-terrain.json"
 OUT_MD = ROOT / "sim" / "results" / "l2-terrain.md"
 OUT_JS = ROOT / "docs" / "3d" / "assets" / "sus-m1-terrain-physics.js"
 GEOM = ROOT / "docs" / "3d" / "assets" / "sus-m1.js"
-SIDES = {"left": 1, "right": -1}
 JNAMES = ["hip_roll", "hip_pitch", "knee", "ankle_pitch", "ankle_roll"]
 BODIES = ["torso", "thigh_left", "shank_left", "foot_left", "thigh_right", "shank_right", "foot_right"]
-G0 = 9.81
 
 
 # ------------------------------------------------------------------------------------------------------ inputs
@@ -95,6 +99,16 @@ class Ground:
         a, P = t["amp_m"], self.period
         return a * math.sin(2 * math.pi * x / P + 1.7 * math.tanh(2 * y)) * (0.75 + 0.25 * math.cos(2.4 * y))
 
+    def heights(self, x, y) -> np.ndarray:
+        """The same at arrays of x and y."""
+        t = self.t
+        if t["kind"] == "plane":
+            return x * self.gx - y * self.gy
+        if t["kind"] == "ledges":
+            return np.floor(x / t["run_m"] + 1e-9) * t["rise_m"]
+        a, P = t["amp_m"], self.period
+        return a * np.sin(2 * np.pi * x / P + 1.7 * np.tanh(2 * y)) * (0.75 + 0.25 * np.cos(2.4 * y))
+
 
 def gait_of(p: dict, loaded: bool) -> dict:
     W = {k: v for k, v in p["walk"].items() if k != "loaded"}
@@ -108,6 +122,15 @@ def skipped(t: dict, W: dict) -> str | None:
     if t["kind"] == "ledges" and abs(W["stride"] / t["run_m"] - round(W["stride"] / t["run_m"])) > 1e-9:
         return f"the {t['run_m']} m ledge run does not divide the {W['stride']} m stride (not posed on the kinematic course either)"
     return None
+
+
+def walk_of(p: dict, t: dict, loaded: bool) -> dict:
+    """The gait the controller walks terrain t with: the hips lower, and the loaded walk's shorter, lower steps also when
+    unloaded, unless they do not divide a ledge run."""
+    W, short = gait_of(p, loaded), gait_of(p, True)
+    if not skipped(t, short):
+        W = short
+    return W | {"crouch": W["crouch"] + p["cfg"]["balance"]["crouch_m"]}
 
 
 # ------------------------------------------------------------------------------------------------------- model
@@ -209,28 +232,29 @@ class Gait:
         self.x0, self.x1, self.yo, _ = foot_box(p)
         self.shift = p["cfg"]["foothold_shift_m"]
         self.off = {"left": 0.0, "right": 0.5}
+        self.b = p["cfg"]["balance"]["footholds"]
         self._grid = np.array([(dx, dy) for dx in np.linspace(self.x0, self.x1, 25) for dy in np.linspace(-self.yo, self.yo, 5)])
-        self._holds, self._place = {}, {}
+        self._fine = np.array([(dx, dy) for dx in np.linspace(self.x0, self.x1, 41) for dy in np.linspace(-self.yo, self.yo, 13)])
+        self._holds, self._place, self._bears, self._steady = {}, {}, {}, set()
 
     def _rest(self, x, y, ry, rx):
         """The plate turned by (ry, rx) lowered onto the ground with the ankle over (x, y): sole z under the ankle, and
         the bearing part (within 1 cm of the ground) as (centre ahead of the ankle, score = fraction x half-extent)."""
         P = self._grid
-        need = np.array([self.G(x + dx, y + dy) for dx, dy in P]) + math.tan(ry) * P[:, 0] - math.tan(rx) * P[:, 1]
+        need = self.G.heights(x + P[:, 0], y + P[:, 1]) + math.tan(ry) * P[:, 0] - math.tan(rx) * P[:, 1]
         z = float(need.max())
         on = P[need > z - 0.01]
         hx, hy = np.ptp(on[:, 0]) / 2, np.ptp(on[:, 1]) / 2
         return z, float((on[:, 0].min() + on[:, 0].max()) / 2), len(on) / len(P) * min(hx, 2 * hy)
 
-    def hold(self, x, y):
-        """Foothold with the ankle over (x, y), the foot set to the plane fitted under the plate, level, or to the slope
-        over two metres, whichever bears most: (sole z, rotation about y (nose down +), about x (left up +), bearing
-        centre ahead of the ankle, score)."""
+    def _bearing(self, x, y):
+        """The foot set to the plane fitted under the plate, level, or to the slope over two metres, whichever bears on the
+        most ground: as `hold`, with that score."""
         key = (round(x, 4), round(y, 4))
-        if key not in self._holds:
+        if key not in self._bears:
             def plane(xs, ys):
-                Q = np.array([(dx, dy, self.G(x + dx, y + dy)) for dx in xs for dy in ys])
-                _, b, c = np.linalg.lstsq(np.c_[np.ones(len(Q)), Q[:, :2]], Q[:, 2], rcond=None)[0]
+                X, Y = (v.ravel() for v in np.meshgrid(xs, ys, indexing="ij"))
+                _, b, c = np.linalg.lstsq(np.c_[np.ones(len(X)), X, Y], self.G.heights(x + X, y + Y), rcond=None)[0]
                 return round(-math.atan(b), 9), round(math.atan(c), 9)
             cands = sorted({plane(np.linspace(self.x0, self.x1, 13), np.linspace(-self.yo, self.yo, 5)), (0.0, 0.0),
                             plane(np.linspace(-1.0, 1.0, 21), np.linspace(-0.5, 0.5, 5))})
@@ -239,19 +263,52 @@ class Gait:
                 z, cx, score = self._rest(x, y, ry, rx)
                 if best is None or score > best[4] + 1e-6:
                     best = (z, ry, rx, cx, score)
-            self._holds[key] = best
+            self._bears[key] = best
+        return self._bears[key]
+
+    def hold(self, x, y):
+        """Foothold with the ankle over (x, y): (sole z, rotation about y (nose down +), about x (left up +), load point
+        ahead of the ankle, support margin around it). The best-bearing pose where it is steady and near level; else the
+        plate rested on the ground under its load, with the load point that has the most support around it."""
+        key = (round(x, 4), round(y, 4))
+        if key not in self._holds:
+            b, Q = self.b, self._fine
+            z = self.G.heights(x + Q[:, 0], y + Q[:, 1])
+            old = self._bearing(x, y)
+            gap = old[0] - math.tan(old[1]) * Q[:, 0] + math.tan(old[2]) * Q[:, 1] - z
+            s = margin(Q[gap < b["touch_m"]], np.array([old[3], 0.0]))
+            if s >= b["steady_m"] and math.hypot(old[1], old[2]) < b["level_rad"]:
+                self._steady.add(key)
+                self._holds[key] = old[:4] + (s,)
+                return self._holds[key]
+            best = None
+            for cx in b["load_at_m"]:
+                c, al, be = rest(Q, z, (cx, 1e-4))
+                if max(abs(al), abs(be)) > b["slope_max"]:
+                    continue
+                on = Q[c + al * Q[:, 0] + be * Q[:, 1] - z < b["touch_m"]]
+                s = margin(on, np.array([cx, 0.0])) - b["centre_cost"] * abs(cx - 0.05) - b["tilt_cost"] * math.hypot(al, be)
+                if best is None or s > best[4]:
+                    best = (c, -math.atan(al), math.atan(be), float(cx), s)
+            self._holds[key] = best or old[:4] + (-1.0,)
         return self._holds[key]
 
     def place(self, x, y):
-        """The footprint moved along the walk, at most `shift`, to the best-bearing foothold (the smallest move within
-        5 % of the best); on a plane it stays where the gait puts it."""
+        """The footprint moved along the walk, at most `shift`: to the best-bearing place (the smallest move within 5 % of
+        the best) if it is steady there, else to where the support margin is best over 2 cm either way (the smallest move
+        within 1 cm of the best). On a plane it stays where the gait puts it."""
         key = (round(x, 4), round(y, 4))
         if key not in self._place:
             n = int(round(self.shift / 0.02))
             shifts = np.round(np.arange(-n, n + 1) * 0.02, 3)
-            score = {s: self.hold(x + s, y)[4] for s in shifts}
+            score = {s: self._bearing(x + s, y)[4] for s in shifts}
             top = max(score.values())
-            self._place[key] = x + float(min((s for s in shifts if score[s] >= 0.95 * top), key=abs))
+            at = x + float(min((s for s in shifts if score[s] >= 0.95 * top), key=abs))
+            self.hold(at, y)
+            if (round(at, 4), round(y, 4)) not in self._steady:
+                m = np.array([min(self.hold(x + s + d, y)[4] for d in (-0.02, 0, 0.02)) for s in shifts])
+                at = x + float(min((s for s, v in zip(shifts, m) if v >= m.max() - 0.01), key=abs))
+            self._place[key] = at
         return self._place[key]
 
     def foot(self, side, phi):
@@ -447,11 +504,11 @@ def _rp(q):
 
 def simulate(p: dict, terrain: dict, loaded: bool, tau_scale: dict | None = None, frames: bool = False) -> dict:
     """One run. tau_scale multiplies the torque limit of the named joints (attribution re-runs)."""
-    cfg, gains = p["cfg"], p["cfg"]["gains"]
-    W = gait_of(p, loaded)
+    cfg = p["cfg"]
+    W = walk_of(p, terrain, loaded)
     load = p["load"] if loaded else None
-    G = Ground(terrain, W["stride"])
-    m = build(p, G, (-3.0, W["stride"] * (cfg["cycles"] + 1) + 3.0), load)
+    G = Ground(terrain, gait_of(p, loaded)["stride"])         # the course repeats with the CAD's stride
+    m = build(p, G, (-3.0, W["stride"] * (cfg["cycles"] + 1) + 3.0), load, cfg["balance"]["ground_width_m"])
     r = reference(p, G, W, load)
     d = mujoco.MjData(m)
     d.qpos[:3], d.qpos[3:7], d.qpos[7:] = r["torso"][0], [1, 0, 0, 0], r["q"][0]
@@ -461,47 +518,21 @@ def simulate(p: dict, terrain: dict, loaded: bool, tau_scale: dict | None = None
     m.actuator_ctrlrange[:] = np.c_[-lim, lim]              # MuJoCo clamps to the control range too
     sid = lambda kind, n: mujoco.mj_name2id(m, kind, n)                       # noqa: E731
     sole = {s: sid(mujoco.mjtObj.mjOBJ_GEOM, f"sole_{s}") for s in SIDES}
-    site = {s: sid(mujoco.mjtObj.mjOBJ_SITE, f"sole_{s}") for s in SIDES}
     foot = {s: sid(mujoco.mjtObj.mjOBJ_BODY, f"foot_{s}") for s in SIDES}
     body = [sid(mujoco.mjtObj.mjOBJ_BODY, b) for b in BODIES]
     ground = sid(mujoco.mjtObj.mjOBJ_GEOM, "ground")
-    nsub = int(round(r["dt"] / m.opt.timestep))
-    dq_ref = np.gradient(r["q"], r["dt"], axis=0)
-    ik, Mtot, jac = IK(p), float(sum(m.body_mass)), np.zeros((3, m.nv))
-    om = math.sqrt(G0 / r["zc"])
-    xi_ref = r["com"] + np.gradient(r["com"], r["dt"], axis=0) / om
+    nsub, Mtot = int(round(r["dt"] / m.opt.timestep)), float(sum(m.body_mass))
+    bal = Balance(p, Gait(p, G, W), IK(p), W, r, m, d)
     every = max(1, int(round(1 / cfg["log_hz"] / r["dt"])))
     use, sat, steps = np.zeros(10), np.zeros(10), 0
     tilt, slip, anchor, fall, fz_peak, log = 0.0, {s: 0.0 for s in SIDES}, {s: None for s in SIDES}, None, 0.0, []
     walk_end = cfg["stand_s"] + cfg["cycles"] * p["T"]
+    F = {s: Mtot * G0 / 2 for s in SIDES}
     for i in range(len(r["t"])):
         stance = {s: r["feet"][i][s][5] is None for s in SIDES}
-        ns = sum(stance.values())
+        bal.tick(i, F)
         for _ in range(nsub):
-            q, dq = d.qpos[7:], d.qvel[6:]
-            qr = r["q"][i].copy()
-            Rt = d.xmat[1].reshape(3, 3)
-            for k, s in enumerate(SIDES):                     # a swinging foot: steered from the torso as it is
-                f = r["feet"][i][s]
-                if f[5] is not None:
-                    qr[5 * k:5 * k + 5] = ik.leg(s, d.qpos[:3], np.array(f[:3]), f[3], f[4], Rt)
-            u = gains["kp"] * (qr - q) + gains["kd"] * (dq_ref[i] - dq) + d.qfrc_bias[6:]
-            for s in SIDES:                                   # each stance foot carries its share of the weight
-                w = r["share"][i][s]
-                if w > 0:
-                    pt = d.site_xpos[site[s]] + d.site_xmat[site[s]].reshape(3, 3) @ np.array([r["feet"][i][s][6], 0, 0])
-                    mujoco.mj_jac(m, d, jac, None, pt, foot[s])
-                    u -= jac[:, 6:].T @ (w * Mtot * np.array([r["acc"][i][0], r["acc"][i][1], G0]))
-            roll, pitch = _rp(d.qpos[3:7])
-            mujoco.mj_subtreeVel(m, d)
-            dp = np.clip(gains["kxi"] * (d.subtree_com[1][:2] + d.subtree_linvel[1][:2] / om - xi_ref[i]), -0.3, 0.3)
-            for k, s in enumerate(SIDES):
-                if stance[s]:                                 # torso level on the stance hips; capture point on the ankles
-                    u[5 * k] += (gains["kt"] * roll + gains["kdt"] * d.qvel[3]) / ns
-                    u[5 * k + 1] += (gains["kt"] * pitch + gains["kdt"] * d.qvel[4]) / ns
-                    w = r["share"][i][s]
-                    u[5 * k + 3] += w * Mtot * G0 * dp[0]
-                    u[5 * k + 4] -= w * Mtot * G0 * dp[1]
+            u = bal.torque(i, F, *_rp(d.qpos[3:7]))
             d.ctrl[:] = np.clip(u, -lim, lim)
             if fall is None and r["t"][i] <= walk_end + cfg["hold_s"]:
                 use = np.maximum(use, np.abs(d.ctrl) / lim0)
@@ -533,7 +564,7 @@ def simulate(p: dict, terrain: dict, loaded: bool, tau_scale: dict | None = None
                 else:
                     anchor[s] = None
             why = ("non-foot contact" if other else "tilt" if max(abs(roll), abs(pitch)) > math.radians(cfg["fall"]["tilt_deg"])
-                   else "drop" if d.qpos[2] < r["torso"][i][2] - cfg["fall"]["drop_m"] else None)
+                   else "drop" if d.qpos[2] < bal.tp[2] - cfg["fall"]["drop_m"] else None)
             if why:
                 fall = {"t": round(float(r["t"][i]), 2), "why": why}
         if frames and i % every == 0:
@@ -546,7 +577,8 @@ def simulate(p: dict, terrain: dict, loaded: bool, tau_scale: dict | None = None
            "slip_max_m": round(max(slip.values()), 3), "foot_force_peak_kn": round(float(fz_peak) / 1000, 1),
            "weight_kn": round(Mtot * G0 / 1000, 1),
            "torque_use": {g: round(float(max(use[i] for j in js for i in idx[j])), 2) for g, js in groups.items()},
-           "at_limit_pct": {g: round(float(100 * max(sat[i] for j in js for i in idx[j]) / max(steps, 1)), 1) for g, js in groups.items()}}
+           "at_limit_pct": {g: round(float(100 * max(sat[i] for j in js for i in idx[j]) / max(steps, 1)), 1) for g, js in groups.items()},
+           "steps_re_aimed": bal.re_aimed}
     if frames:
         out["frames"] = log
     return out
@@ -639,7 +671,9 @@ def page(res: dict) -> str:
                    "has the reverse knee.\n")
     out.append("\nThe controller, its gains and the foothold rule are AI drafts (I0); masses and inertias are the CAD's placeholder "
                "values. A torque finding holds for this gait and controller only: a different gait or controller can need more or "
-               "less. Findings are for the lead to weigh; nothing here changes a requirement or a hazard.\n")
+               "less. The controller is given the suit's true motion, contact forces and ground: sensor noise, delay and mapping "
+               "error are not modelled. Each row is one run, and a walk on rough ground is sensitive to small changes. Findings are "
+               "for the lead to weigh; nothing here changes a requirement or a hazard.\n")
     return "".join(out)
 
 
