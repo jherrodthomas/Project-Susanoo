@@ -18,6 +18,7 @@ Every abbreviation, acronym and record code used on the Susanoo pages and figure
 | 3D | three-dimensional |
 | A-LOSS | TS-001 supply-loss mode, hydraulic supply lost and torque to zero (sim/trades) |
 | AI | artificial intelligence (here, an AI assistant drafting at independence level I0) |
+| ASA | acrylonitrile styrene acrylate, a weather-resistant printing plastic |
 | ASAM | Association for Standardization of Automation and Measuring Systems |
 | ASIL | Automotive Safety Integrity Level, QM and ASIL A–D (ISO 26262) |
 | ASPICE | Automotive SPICE process assessment model (LionDriver port plan) |
@@ -35,8 +36,11 @@ Every abbreviation, acronym and record code used on the Susanoo pages and figure
 | CCA | common cause analysis |
 | CCF | common cause failure |
 | CE | Chief Engineer (simulated role ROLE-CE) |
+| CFR | US Code of Federal Regulations |
 | CG | centre of gravity |
 | CI | continuous integration (the automated checks GitHub runs on every change) |
+| CNC | computer numerical control, machining driven by a program |
+| CO | carbon monoxide |
 | CoM | centre of mass |
 | CONOPS | concept of operations |
 | COTS | commercial off-the-shelf |
@@ -63,6 +67,7 @@ Every abbreviation, acronym and record code used on the Susanoo pages and figure
 | EOD | explosive ordnance disposal |
 | EPS | electric power steering (automotive example in the LionDriver port plan) |
 | ESC | electronic speed controller (drives a UAV motor) |
+| FAA | US Federal Aviation Administration |
 | FASTER | Failure Analysis, Simulation, Testing, and Evaluation Report, an open-source reliability tool for LTspice circuits (github.com/Gueni/FASTER) |
 | FCStd | FreeCAD document file |
 | FFI | freedom from interference (ISO 26262 term in the LionDriver port plan) |
@@ -77,6 +82,7 @@ Every abbreviation, acronym and record code used on the Susanoo pages and figure
 | FTTI | fault tolerant time interval (ISO 26262 term in the LionDriver port plan) |
 | GC | generally applicable to design change (MIL-STD-882E Table A-I) |
 | GCS | ground control station |
+| GIF | Graphics Interchange Format, an animated picture |
 | GNSS | global navigation satellite system (GPS and similar) |
 | GPL | General Public License, a copyleft open-source software licence |
 | GPS | Global Positioning System |
@@ -102,9 +108,11 @@ Every abbreviation, acronym and record code used on the Susanoo pages and figure
 | IF | interface (a count of interfaces in block diagrams, or an IF-nnn record) |
 | IPPD | integrated product and process development |
 | IPT | integrated product team |
+| IR-LOCK | infrared beacon and sensor maker, supported by PX4 |
 | JDK | Java Development Kit |
 | JSON | JavaScript Object Notation, a data file format |
 | LFM | latent fault metric (ISO 26262-5) |
+| LFP | lithium iron phosphate battery chemistry |
 | LOR | level of rigor (software safety tasks, MIL-STD-882E 4.4) |
 | MAVLink | Micro Air Vehicle Link, the PX4 telemetry and command protocol |
 | MAVSDK | MAVLink software development kit |
@@ -112,13 +120,16 @@ Every abbreviation, acronym and record code used on the Susanoo pages and figure
 | MC | modified condition, as in MC/DC: modified condition/decision coverage (DO-178C structural coverage at DAL A) |
 | MCP | Model Context Protocol, how the AI assistant connects to external tools |
 | MGT | management (MIL-STD-882E task type) |
+| MP4 | video file format |
 | MSA | materiel solution analysis (acquisition phase) |
 | MuJoCo | Multi-Joint dynamics with Contact, the physics engine for the level-2 walker model |
 | NA | not applicable (MIL-STD-882E Table A-I) |
 | NASA | US National Aeronautics and Space Administration |
+| NIOSH | US National Institute for Occupational Safety and Health |
 | NIST | US National Institute of Standards and Technology |
 | OMG | Object Management Group, publisher of SysML |
 | OpenBLAS | open-source linear-algebra library NumPy uses for matrix products; it picks a code path for the CPU it runs on |
+| OpenCV | open-source computer vision library |
 | OpenSCENARIO | ASAM standard format for driving scenarios (LionDriver port plan) |
 | OS | operations and support (acquisition phase) |
 | PD | production and deployment (acquisition phase) |
@@ -141,8 +152,10 @@ Every abbreviation, acronym and record code used on the Susanoo pages and figure
 | QM | quality managed: no ASIL needed, normal quality management suffices (ISO 26262) |
 | RAC | risk assessment code, severity category plus probability level (e.g. 1C) |
 | RF | radio frequency |
+| RMS | root mean square, a kind of average |
 | ROS | Robot Operating System (ROS 2) |
 | RTCA | RTCA, Inc., publisher of DO-178C and DO-254 |
+| RTK | real-time kinematic satellite positioning, accurate to centimetres |
 | RTL | return to launch (a PX4 flight mode) |
 | SAE | SAE International, publisher of ARP4754B and ARP4761A |
 | SAR | safety assessment report (MIL-STD-882E Task 301) |
@@ -178,6 +191,8 @@ Every abbreviation, acronym and record code used on the Susanoo pages and figure
 | TBD | to be determined |
 | TD | technology development (acquisition phase) |
 | UAV | uncrewed aerial vehicle (drone) |
+| UHMW-PE | ultra-high-molecular-weight polyethylene, a low-friction plastic |
+| UL | UL Solutions, a product safety testing organisation |
 | URL | uniform resource locator (a web address) |
 | US | United States |
 | VCRM | verification cross-reference matrix |

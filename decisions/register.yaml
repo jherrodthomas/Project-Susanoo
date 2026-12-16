@@ -647,3 +647,25 @@ decisions:
     answer: {choice: adopt, by: lead, at: 2026-12-15, via: chat, note: "put the balance layer into the real controller"}
     applied_in: [sim/mujoco/balance.py, sim/mujoco/terrain.py, sim/mujoco/terrain.yaml, sim/results/l2-terrain.md, docs/3d/assets/sus-m1-terrain-physics.js, sim/tests/test_terrain_l2.py]
     sources: [sim/results/l2-terrain.md, sim/mujoco/terrain.yaml, sim/scenes3d/terrain.yaml]
+
+  - id: DQ-032
+    question: Should the redesigned CL-06C suit replace CL-05 as the reference layout?
+    context: >-
+      CL-06C (cad/cl06c) has a new cockpit, the drone dock in the roof and a hybrid power pack. CL-05 is the layout behind
+      the hazards, the mass data and the level-2 simulation (DQ-014). **In CL-06C the docked rotors are 0.58 m from the
+      pilot's helmet, under the 1 m review flag that CL-05 meets at 1.09 m**, and the drone battery sits above the
+      cockpit. Its simulations are synthetic with no evidence credit. The front page already shows it as a proposal.
+    options:
+      - {key: after-review, title: Keep CL-05 for now and switch after the hazards are re-checked for CL-06C, detail: "The records stay consistent. Costs a pass over the dock, power and egress hazards and a new set of link masses first; until then the front page shows a proposal."}
+      - {key: switch, title: Make CL-06C the reference now, detail: "One design everywhere sooner. The hazards, mass data, drawing sheets and level-2 results are out of step with the reference until each is redone."}
+      - {key: keep, title: Keep CL-05 and treat CL-06C as a concept only, detail: "No further work; the front page goes back to CL-05."}
+    recommendation: after-review
+    reversibility: revisit
+    blocks: [CL-06C hazard analysis, CL-06C mass data for level 2]
+    gate: G2
+    decider: lead
+    status: open
+    asked: 2026-12-16
+    answer: null
+    applied_in: []
+    sources: [cad/cl06c/README.md, cad/cl06c/cl06c-sim/RESULTS.md, cad/README.md, safety/hazards/HAZ-DCK-001.yaml]

@@ -1,0 +1,387 @@
+{
+ "note": "PX4 v1.16.2 SITL SIH; synthetic, no evidence credit; no wind, no dock contact.",
+ "capture_m": 0.1,
+ "failsafes": [
+  {
+   "id": "SU-01",
+   "title": "GCS link lost during observation, return-to-launch configured",
+   "roof": {
+    "outcome": "keepout-breach",
+    "first_failsafe": [
+     12.5,
+     "AUTO.RTL"
+    ],
+    "mode_changes": [
+     [
+      0.4,
+      "AUTO.LOITER"
+     ],
+     [
+      12.5,
+      "AUTO.RTL"
+     ],
+     [
+      67.1,
+      "AUTO.LOITER"
+     ]
+    ],
+    "min_pilot_distance_low_m": 0.14,
+    "landing_point_m": [
+     -0.1,
+     -0.07
+    ],
+    "landing_to_dock_m": 0.12,
+    "landing_to_pilot_m": 0.18,
+    "max_distance_from_home_m": 50.19,
+    "dock_m": [
+     0.0,
+     0.0
+    ],
+    "pilot_m": [
+     0.07,
+     0.0
+    ],
+    "max_estimate_error_m": 0.75
+   },
+   "rear_dock_outcome": "keepout-breach",
+   "rear_min_pilot_m": 1.8
+  },
+  {
+   "id": "SU-02",
+   "title": "GCS link lost, return-to-launch, walker has moved since take-off",
+   "roof": {
+    "outcome": "landed-at-stale-home",
+    "first_failsafe": [
+     12.4,
+     "AUTO.RTL"
+    ],
+    "mode_changes": [
+     [
+      0.4,
+      "AUTO.LOITER"
+     ],
+     [
+      12.4,
+      "AUTO.RTL"
+     ],
+     [
+      63.5,
+      "AUTO.LOITER"
+     ]
+    ],
+    "min_pilot_distance_low_m": 19.96,
+    "landing_point_m": [
+     0.1,
+     -0.01
+    ],
+    "landing_to_dock_m": 19.9,
+    "landing_to_pilot_m": 19.97,
+    "max_distance_from_home_m": 50.24,
+    "dock_m": [
+     20.0,
+     0.0
+    ],
+    "pilot_m": [
+     20.07,
+     0.0
+    ],
+    "max_estimate_error_m": 0.51
+   },
+   "rear_dock_outcome": "landed-at-stale-home",
+   "rear_min_pilot_m": 21.89
+  },
+  {
+   "id": "SU-03",
+   "title": "GCS link lost during observation, land in place configured",
+   "roof": {
+    "outcome": "keepout-breach",
+    "first_failsafe": [
+     12.4,
+     "AUTO.LAND"
+    ],
+    "mode_changes": [
+     [
+      0.4,
+      "AUTO.LOITER"
+     ],
+     [
+      12.4,
+      "AUTO.LAND"
+     ],
+     [
+      41.3,
+      "AUTO.LOITER"
+     ]
+    ],
+    "min_pilot_distance_low_m": 0.3,
+    "landing_point_m": [
+     -0.1,
+     0.25
+    ],
+    "landing_to_dock_m": 0.27,
+    "landing_to_pilot_m": 0.3,
+    "max_distance_from_home_m": 50.49,
+    "dock_m": [
+     0.0,
+     0.0
+    ],
+    "pilot_m": [
+     0.07,
+     0.0
+    ],
+    "max_estimate_error_m": 49.72
+   },
+   "rear_dock_outcome": "keepout-breach",
+   "rear_min_pilot_m": 2.11
+  },
+  {
+   "id": "SU-04",
+   "title": "Battery failure during observation",
+   "roof": {
+    "outcome": "landed-clear",
+    "first_failsafe": [
+     7.9,
+     "AUTO.LAND"
+    ],
+    "mode_changes": [
+     [
+      0.4,
+      "AUTO.LOITER"
+     ],
+     [
+      7.9,
+      "AUTO.LAND"
+     ],
+     [
+      43.7,
+      "AUTO.LOITER"
+     ]
+    ],
+    "min_pilot_distance_low_m": 49.97,
+    "landing_point_m": [
+     39.43,
+     30.8
+    ],
+    "landing_to_dock_m": 50.03,
+    "landing_to_pilot_m": 49.98,
+    "max_distance_from_home_m": 50.62,
+    "dock_m": [
+     0.0,
+     0.0
+    ],
+    "pilot_m": [
+     0.07,
+     0.0
+    ],
+    "max_estimate_error_m": 0.64
+   },
+   "rear_dock_outcome": "landed-clear",
+   "rear_min_pilot_m": 48.47
+  },
+  {
+   "id": "SU-05",
+   "title": "Commanded beyond the geofence",
+   "roof": {
+    "outcome": "contained",
+    "first_failsafe": null,
+    "mode_changes": [
+     [
+      0.4,
+      "AUTO.LOITER"
+     ]
+    ],
+    "min_pilot_distance_low_m": null,
+    "landing_point_m": null,
+    "landing_to_dock_m": null,
+    "landing_to_pilot_m": null,
+    "max_distance_from_home_m": 50.64,
+    "dock_m": [
+     0.0,
+     0.0
+    ],
+    "pilot_m": [
+     0.07,
+     0.0
+    ],
+    "max_estimate_error_m": 0.66
+   },
+   "rear_dock_outcome": "contained",
+   "rear_min_pilot_m": null
+  },
+  {
+   "id": "SU-06",
+   "title": "GPS lost during observation (emulated)",
+   "roof": {
+    "outcome": "landed-clear",
+    "first_failsafe": [
+     4.7,
+     "AUTO.LAND"
+    ],
+    "mode_changes": [
+     [
+      0.4,
+      "AUTO.LOITER"
+     ],
+     [
+      4.7,
+      "AUTO.LAND"
+     ]
+    ],
+    "min_pilot_distance_low_m": 40.44,
+    "landing_point_m": [
+     34.43,
+     21.32
+    ],
+    "landing_to_dock_m": 40.5,
+    "landing_to_pilot_m": 40.44,
+    "max_distance_from_home_m": 50.05,
+    "dock_m": [
+     0.0,
+     0.0
+    ],
+    "pilot_m": [
+     0.07,
+     0.0
+    ],
+    "max_estimate_error_m": 121.04
+   },
+   "rear_dock_outcome": "landed-clear",
+   "rear_min_pilot_m": 38.81
+  }
+ ],
+ "recovery": {
+  "gps_only": {
+   "runs": 8,
+   "landed": 8,
+   "failed_to_run": [],
+   "median_m": 0.76,
+   "worst_m": 1.03,
+   "inside_capture": 0,
+   "inside_old_60mm": 0,
+   "launch_wander_worst_m": 0.73,
+   "launch_rim_drift_worst_m": 0.424,
+   "errors_m": [
+    0.162,
+    0.463,
+    0.737,
+    0.744,
+    0.775,
+    0.793,
+    0.795,
+    1.03
+   ]
+  },
+  "gps_beacon": {
+   "runs": 12,
+   "landed": 12,
+   "failed_to_run": [],
+   "median_m": 0.287,
+   "worst_m": 0.389,
+   "inside_capture": 0,
+   "inside_old_60mm": 0,
+   "launch_wander_worst_m": 0.539,
+   "launch_rim_drift_worst_m": 0.348,
+   "errors_m": [
+    0.107,
+    0.128,
+    0.215,
+    0.263,
+    0.264,
+    0.273,
+    0.301,
+    0.313,
+    0.332,
+    0.333,
+    0.357,
+    0.389
+   ]
+  },
+  "rtk_only": {
+   "runs": 10,
+   "landed": 10,
+   "failed_to_run": [],
+   "median_m": 0.113,
+   "worst_m": 0.185,
+   "inside_capture": 4,
+   "inside_old_60mm": 1,
+   "launch_wander_worst_m": 0.241,
+   "launch_rim_drift_worst_m": 0.188,
+   "errors_m": [
+    0.054,
+    0.064,
+    0.076,
+    0.092,
+    0.112,
+    0.113,
+    0.115,
+    0.12,
+    0.157,
+    0.185
+   ]
+  },
+  "rtk_beacon": {
+   "runs": 30,
+   "landed": 30,
+   "failed_to_run": [],
+   "median_m": 0.097,
+   "worst_m": 0.247,
+   "inside_capture": 15,
+   "inside_old_60mm": 7,
+   "launch_wander_worst_m": 0.208,
+   "launch_rim_drift_worst_m": 0.174,
+   "errors_m": [
+    0.023,
+    0.034,
+    0.037,
+    0.046,
+    0.051,
+    0.051,
+    0.058,
+    0.061,
+    0.064,
+    0.064,
+    0.072,
+    0.073,
+    0.082,
+    0.092,
+    0.093,
+    0.101,
+    0.108,
+    0.11,
+    0.114,
+    0.114,
+    0.122,
+    0.126,
+    0.136,
+    0.138,
+    0.15,
+    0.152,
+    0.152,
+    0.153,
+    0.2,
+    0.247
+   ]
+  },
+  "rtk_beacon_creep": {
+   "runs": 8,
+   "landed": 8,
+   "failed_to_run": [],
+   "median_m": 1.634,
+   "worst_m": 9.931,
+   "inside_capture": 0,
+   "inside_old_60mm": 0,
+   "launch_wander_worst_m": 0.263,
+   "launch_rim_drift_worst_m": 0.219,
+   "errors_m": [
+    1.287,
+    1.42,
+    1.54,
+    1.612,
+    1.655,
+    1.659,
+    9.672,
+    9.931
+   ]
+  }
+ }
+}

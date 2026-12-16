@@ -59,6 +59,12 @@ What to look for in the review:
 
 Metric definitions: *static margin* is the shortest horizontal distance from the centre of gravity to the edge of the support polygon (the convex hull of the ground contacts); *static tip angle* is the angle whose tangent is margin ÷ CG height; *placeholder mass* comes from solid volumes times the effective densities in [`params/common.yaml`](params/common.yaml). Values marked ⚠, or drawn in red on the images, are below 0.3 m static margin or 1.0 m rotor clearance, the provisional review flags. They are not requirements. Static margin is a standstill measure only: walking needs a dynamic stability analysis.
 
+### CL-06C, the proposed redesign
+
+[![CL-06C standing, with a 1.75 m person for scale](cl06c/renders/CL-06C-hero.jpg)](cl06c/README.md)
+
+[CL-06C](cl06c/README.md) is a newer concept drawn in Onshape: a faceted cockpit pod, the UAV dock in the roof and a hybrid power pack on the back. It is not built by the FreeCAD pipeline, so it is not in the tables below. CL-05 stays the reference layout until the project lead decides (DQ-032).
+
 ## 2. Reference layout CL-05
 
 Rendered with Blender 5.3 (Cycles) by [`tools/cad/blender_render.py`](../tools/cad/blender_render.py) from exactly the meshes the metrics and drawing sheets use; only materials, daylight and camera are added. Concept renders for communication: placeholder geometry, not a design, and not AI-generated.
