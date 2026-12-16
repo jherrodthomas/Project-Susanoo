@@ -1,0 +1,2220 @@
+[
+{
+"name": "new pack",
+"case": "roof",
+"loaded": false,
+"result": {
+"walked": true,
+"fall": null,
+"tilt_max_deg": 2.3,
+"slip_max_m": 0.042,
+"foot_force_peak_kn": 167.7,
+"weight_kn": 37.6,
+"torque_use": {
+"hip": 1.0,
+"knee": 1.0,
+"ankle": 1.0
+},
+"at_limit_pct": {
+"hip": 0.1,
+"knee": 0.0,
+"ankle": 0.0
+},
+"plan_ext_max": 1.025,
+"plan_over_pct": 2.8
+}
+},
+{
+"name": "new pack",
+"case": "roof",
+"loaded": true,
+"result": {
+"walked": false,
+"fall": {
+"t": 5.58,
+"why": "tilt"
+},
+"tilt_max_deg": 31.7,
+"slip_max_m": 0.037,
+"foot_force_peak_kn": 403.3,
+"weight_kn": 46.3,
+"torque_use": {
+"hip": 1.0,
+"knee": 0.73,
+"ankle": 0.65
+},
+"at_limit_pct": {
+"hip": 3.0,
+"knee": 0.0,
+"ankle": 0.0
+},
+"plan_ext_max": 1.041,
+"plan_over_pct": 5.5
+}
+},
+{
+"name": "new pack",
+"case": "light",
+"loaded": false,
+"result": {
+"walked": true,
+"fall": null,
+"tilt_max_deg": 2.1,
+"slip_max_m": 0.054,
+"foot_force_peak_kn": 125.4,
+"weight_kn": 26.7,
+"torque_use": {
+"hip": 1.0,
+"knee": 1.0,
+"ankle": 1.0
+},
+"at_limit_pct": {
+"hip": 0.0,
+"knee": 0.0,
+"ankle": 0.0
+},
+"plan_ext_max": 1.017,
+"plan_over_pct": 2.2
+}
+},
+{
+"name": "new pack",
+"case": "light",
+"loaded": true,
+"result": {
+"walked": true,
+"fall": null,
+"tilt_max_deg": 3.4,
+"slip_max_m": 0.094,
+"foot_force_peak_kn": 188.3,
+"weight_kn": 35.4,
+"torque_use": {
+"hip": 1.0,
+"knee": 1.0,
+"ankle": 1.0
+},
+"at_limit_pct": {
+"hip": 0.1,
+"knee": 0.0,
+"ankle": 0.0
+},
+"plan_ext_max": 1.048,
+"plan_over_pct": 8.0
+}
+},
+{
+"name": "old pack",
+"case": "roof",
+"loaded": false,
+"pack": 0,
+"result": {
+"walked": true,
+"fall": null,
+"tilt_max_deg": 2.7,
+"slip_max_m": 0.041,
+"foot_force_peak_kn": 775.9,
+"weight_kn": 45.0,
+"torque_use": {
+"hip": 0.97,
+"knee": 0.72,
+"ankle": 0.97
+},
+"at_limit_pct": {
+"hip": 0.0,
+"knee": 0.0,
+"ankle": 0.0
+},
+"plan_ext_max": 1.005,
+"plan_over_pct": 0.7
+}
+},
+{
+"name": "old pack",
+"case": "roof",
+"loaded": true,
+"pack": 0,
+"result": {
+"walked": true,
+"fall": null,
+"tilt_max_deg": 2.2,
+"slip_max_m": 0.054,
+"foot_force_peak_kn": 207.7,
+"weight_kn": 53.7,
+"torque_use": {
+"hip": 1.0,
+"knee": 0.72,
+"ankle": 1.0
+},
+"at_limit_pct": {
+"hip": 0.1,
+"knee": 0.0,
+"ankle": 0.0
+},
+"plan_ext_max": 1.017,
+"plan_over_pct": 3.1
+}
+},
+{
+"name": "old pack",
+"case": "light",
+"loaded": false,
+"pack": 0,
+"result": {
+"walked": false,
+"fall": {
+"t": 5.5,
+"why": "tilt"
+},
+"tilt_max_deg": 30.4,
+"slip_max_m": 0.098,
+"foot_force_peak_kn": 156.6,
+"weight_kn": 23.2,
+"torque_use": {
+"hip": 1.0,
+"knee": 0.84,
+"ankle": 1.0
+},
+"at_limit_pct": {
+"hip": 2.4,
+"knee": 0.0,
+"ankle": 0.1
+},
+"plan_ext_max": 1.043,
+"plan_over_pct": 4.0
+}
+},
+{
+"name": "old pack",
+"case": "light",
+"loaded": true,
+"pack": 0,
+"result": {
+"walked": true,
+"fall": null,
+"tilt_max_deg": 4.1,
+"slip_max_m": 0.111,
+"foot_force_peak_kn": 183.4,
+"weight_kn": 32.0,
+"torque_use": {
+"hip": 1.0,
+"knee": 1.0,
+"ankle": 1.0
+},
+"at_limit_pct": {
+"hip": 0.1,
+"knee": 0.0,
+"ankle": 0.1
+},
+"plan_ext_max": 1.079,
+"plan_over_pct": 27.4
+}
+},
+{
+"name": "torque x10",
+"case": "roof",
+"loaded": false,
+"tau": 10,
+"result": {
+"walked": true,
+"fall": null,
+"tilt_max_deg": 2.3,
+"slip_max_m": 0.042,
+"foot_force_peak_kn": 167.7,
+"weight_kn": 37.6,
+"torque_use": {
+"hip": 1.17,
+"knee": 1.18,
+"ankle": 1.29
+},
+"at_limit_pct": {
+"hip": 0.0,
+"knee": 0.0,
+"ankle": 0.0
+},
+"plan_ext_max": 1.025,
+"plan_over_pct": 2.8
+}
+},
+{
+"name": "torque x10",
+"case": "roof",
+"loaded": true,
+"tau": 10,
+"result": {
+"walked": false,
+"fall": {
+"t": 5.57,
+"why": "tilt"
+},
+"tilt_max_deg": 31.3,
+"slip_max_m": 0.037,
+"foot_force_peak_kn": 403.3,
+"weight_kn": 46.3,
+"torque_use": {
+"hip": 1.78,
+"knee": 0.72,
+"ankle": 0.65
+},
+"at_limit_pct": {
+"hip": 0.0,
+"knee": 0.0,
+"ankle": 0.0
+},
+"plan_ext_max": 1.041,
+"plan_over_pct": 5.5
+}
+},
+{
+"name": "torque x10",
+"case": "light",
+"loaded": false,
+"tau": 10,
+"result": {
+"walked": true,
+"fall": null,
+"tilt_max_deg": 2.1,
+"slip_max_m": 0.055,
+"foot_force_peak_kn": 125.4,
+"weight_kn": 26.7,
+"torque_use": {
+"hip": 1.4,
+"knee": 1.01,
+"ankle": 1.08
+},
+"at_limit_pct": {
+"hip": 0.0,
+"knee": 0.0,
+"ankle": 0.0
+},
+"plan_ext_max": 1.017,
+"plan_over_pct": 2.2
+}
+},
+{
+"name": "torque x10",
+"case": "light",
+"loaded": true,
+"tau": 10,
+"result": {
+"walked": true,
+"fall": null,
+"tilt_max_deg": 3.4,
+"slip_max_m": 0.089,
+"foot_force_peak_kn": 188.3,
+"weight_kn": 35.4,
+"torque_use": {
+"hip": 1.48,
+"knee": 1.19,
+"ankle": 1.26
+},
+"at_limit_pct": {
+"hip": 0.0,
+"knee": 0.0,
+"ankle": 0.0
+},
+"plan_ext_max": 1.048,
+"plan_over_pct": 8.0
+}
+},
+{
+"name": "friction 2",
+"case": "roof",
+"loaded": false,
+"mu": 2.0,
+"result": {
+"walked": true,
+"fall": null,
+"tilt_max_deg": 3.1,
+"slip_max_m": 0.056,
+"foot_force_peak_kn": 155.4,
+"weight_kn": 37.6,
+"torque_use": {
+"hip": 1.0,
+"knee": 1.0,
+"ankle": 1.0
+},
+"at_limit_pct": {
+"hip": 0.1,
+"knee": 0.0,
+"ankle": 0.0
+},
+"plan_ext_max": 1.025,
+"plan_over_pct": 2.8
+}
+},
+{
+"name": "friction 2",
+"case": "roof",
+"loaded": true,
+"mu": 2.0,
+"result": {
+"walked": false,
+"fall": {
+"t": 5.48,
+"why": "tilt"
+},
+"tilt_max_deg": 30.6,
+"slip_max_m": 0.083,
+"foot_force_peak_kn": 192.1,
+"weight_kn": 46.3,
+"torque_use": {
+"hip": 1.0,
+"knee": 0.63,
+"ankle": 0.71
+},
+"at_limit_pct": {
+"hip": 2.8,
+"knee": 0.0,
+"ankle": 0.0
+},
+"plan_ext_max": 1.041,
+"plan_over_pct": 5.5
+}
+},
+{
+"name": "friction 2",
+"case": "light",
+"loaded": false,
+"mu": 2.0,
+"result": {
+"walked": true,
+"fall": null,
+"tilt_max_deg": 2.2,
+"slip_max_m": 0.033,
+"foot_force_peak_kn": 244.5,
+"weight_kn": 26.7,
+"torque_use": {
+"hip": 1.0,
+"knee": 1.0,
+"ankle": 1.0
+},
+"at_limit_pct": {
+"hip": 0.0,
+"knee": 0.0,
+"ankle": 0.0
+},
+"plan_ext_max": 1.017,
+"plan_over_pct": 2.2
+}
+},
+{
+"name": "friction 2",
+"case": "light",
+"loaded": true,
+"mu": 2.0,
+"result": {
+"walked": true,
+"fall": null,
+"tilt_max_deg": 3.7,
+"slip_max_m": 0.088,
+"foot_force_peak_kn": 248.6,
+"weight_kn": 35.4,
+"torque_use": {
+"hip": 1.0,
+"knee": 1.0,
+"ankle": 1.0
+},
+"at_limit_pct": {
+"hip": 0.0,
+"knee": 0.0,
+"ankle": 0.0
+},
+"plan_ext_max": 1.048,
+"plan_over_pct": 8.0
+}
+},
+{
+"name": "wide joint range",
+"case": "roof",
+"loaded": false,
+"jrange": true,
+"result": {
+"walked": true,
+"fall": null,
+"tilt_max_deg": 15.2,
+"slip_max_m": 0.201,
+"foot_force_peak_kn": 447.4,
+"weight_kn": 37.6,
+"torque_use": {
+"hip": 1.0,
+"knee": 1.0,
+"ankle": 1.0
+},
+"at_limit_pct": {
+"hip": 0.0,
+"knee": 0.0,
+"ankle": 0.1
+},
+"plan_ext_max": 1.025,
+"plan_over_pct": 2.8
+}
+},
+{
+"name": "wide joint range",
+"case": "roof",
+"loaded": true,
+"jrange": true,
+"result": {
+"walked": false,
+"fall": {
+"t": 5.58,
+"why": "tilt"
+},
+"tilt_max_deg": 31.7,
+"slip_max_m": 0.037,
+"foot_force_peak_kn": 403.3,
+"weight_kn": 46.3,
+"torque_use": {
+"hip": 1.0,
+"knee": 0.73,
+"ankle": 0.65
+},
+"at_limit_pct": {
+"hip": 3.0,
+"knee": 0.0,
+"ankle": 0.0
+},
+"plan_ext_max": 1.041,
+"plan_over_pct": 5.5
+}
+},
+{
+"name": "wide joint range",
+"case": "light",
+"loaded": false,
+"jrange": true,
+"result": {
+"walked": true,
+"fall": null,
+"tilt_max_deg": 2.0,
+"slip_max_m": 0.05,
+"foot_force_peak_kn": 125.4,
+"weight_kn": 26.7,
+"torque_use": {
+"hip": 1.0,
+"knee": 1.0,
+"ankle": 1.0
+},
+"at_limit_pct": {
+"hip": 0.0,
+"knee": 0.0,
+"ankle": 0.0
+},
+"plan_ext_max": 1.017,
+"plan_over_pct": 2.2
+}
+},
+{
+"name": "wide joint range",
+"case": "light",
+"loaded": true,
+"jrange": true,
+"result": {
+"walked": true,
+"fall": null,
+"tilt_max_deg": 1.7,
+"slip_max_m": 0.028,
+"foot_force_peak_kn": 188.3,
+"weight_kn": 35.4,
+"torque_use": {
+"hip": 1.0,
+"knee": 1.0,
+"ankle": 1.0
+},
+"at_limit_pct": {
+"hip": 0.1,
+"knee": 0.0,
+"ankle": 0.0
+},
+"plan_ext_max": 1.048,
+"plan_over_pct": 8.0
+}
+},
+{
+"name": "timestep 0.5 ms",
+"case": "roof",
+"loaded": false,
+"dt": 0.0005,
+"result": {
+"walked": true,
+"fall": null,
+"tilt_max_deg": 9.3,
+"slip_max_m": 0.091,
+"foot_force_peak_kn": 693.1,
+"weight_kn": 37.6,
+"torque_use": {
+"hip": 1.0,
+"knee": 1.0,
+"ankle": 1.0
+},
+"at_limit_pct": {
+"hip": 0.0,
+"knee": 0.0,
+"ankle": 0.1
+},
+"plan_ext_max": 1.025,
+"plan_over_pct": 2.8
+}
+},
+{
+"name": "timestep 0.5 ms",
+"case": "roof",
+"loaded": true,
+"dt": 0.0005,
+"result": {
+"walked": true,
+"fall": null,
+"tilt_max_deg": 5.9,
+"slip_max_m": 0.098,
+"foot_force_peak_kn": 191.2,
+"weight_kn": 46.3,
+"torque_use": {
+"hip": 1.0,
+"knee": 1.0,
+"ankle": 1.0
+},
+"at_limit_pct": {
+"hip": 0.1,
+"knee": 0.0,
+"ankle": 0.0
+},
+"plan_ext_max": 1.041,
+"plan_over_pct": 5.5
+}
+},
+{
+"name": "timestep 0.5 ms",
+"case": "light",
+"loaded": false,
+"dt": 0.0005,
+"result": {
+"walked": true,
+"fall": null,
+"tilt_max_deg": 2.2,
+"slip_max_m": 0.055,
+"foot_force_peak_kn": 333.1,
+"weight_kn": 26.7,
+"torque_use": {
+"hip": 1.0,
+"knee": 1.0,
+"ankle": 1.0
+},
+"at_limit_pct": {
+"hip": 0.0,
+"knee": 0.0,
+"ankle": 0.0
+},
+"plan_ext_max": 1.017,
+"plan_over_pct": 2.2
+}
+},
+{
+"name": "timestep 0.5 ms",
+"case": "light",
+"loaded": true,
+"dt": 0.0005,
+"result": {
+"walked": true,
+"fall": null,
+"tilt_max_deg": 4.0,
+"slip_max_m": 0.087,
+"foot_force_peak_kn": 192.7,
+"weight_kn": 35.4,
+"torque_use": {
+"hip": 1.0,
+"knee": 1.0,
+"ankle": 1.0
+},
+"at_limit_pct": {
+"hip": 0.0,
+"knee": 0.0,
+"ankle": 0.0
+},
+"plan_ext_max": 1.048,
+"plan_over_pct": 8.0
+}
+},
+{
+"name": "crouch +0.03 m",
+"case": "roof",
+"loaded": false,
+"crouch": 0.03,
+"result": {
+"walked": true,
+"fall": null,
+"tilt_max_deg": 2.1,
+"slip_max_m": 0.072,
+"foot_force_peak_kn": 302.3,
+"weight_kn": 37.6,
+"torque_use": {
+"hip": 0.78,
+"knee": 0.81,
+"ankle": 0.99
+},
+"at_limit_pct": {
+"hip": 0.0,
+"knee": 0.0,
+"ankle": 0.0
+},
+"plan_ext_max": 1.012,
+"plan_over_pct": 1.3
+}
+},
+{
+"name": "crouch +0.03 m",
+"case": "roof",
+"loaded": true,
+"crouch": 0.03,
+"result": {
+"walked": true,
+"fall": null,
+"tilt_max_deg": 1.6,
+"slip_max_m": 0.031,
+"foot_force_peak_kn": 526.4,
+"weight_kn": 46.3,
+"torque_use": {
+"hip": 0.95,
+"knee": 0.82,
+"ankle": 1.0
+},
+"at_limit_pct": {
+"hip": 0.0,
+"knee": 0.0,
+"ankle": 0.1
+},
+"plan_ext_max": 1.028,
+"plan_over_pct": 3.6
+}
+},
+{
+"name": "crouch +0.03 m",
+"case": "light",
+"loaded": false,
+"crouch": 0.03,
+"result": {
+"walked": true,
+"fall": null,
+"tilt_max_deg": 1.6,
+"slip_max_m": 0.072,
+"foot_force_peak_kn": 187.2,
+"weight_kn": 26.7,
+"torque_use": {
+"hip": 0.97,
+"knee": 0.76,
+"ankle": 0.71
+},
+"at_limit_pct": {
+"hip": 0.0,
+"knee": 0.0,
+"ankle": 0.0
+},
+"plan_ext_max": 1.004,
+"plan_over_pct": 0.6
+}
+},
+{
+"name": "crouch +0.03 m",
+"case": "light",
+"loaded": true,
+"crouch": 0.03,
+"result": {
+"walked": true,
+"fall": null,
+"tilt_max_deg": 2.9,
+"slip_max_m": 0.086,
+"foot_force_peak_kn": 167.7,
+"weight_kn": 35.4,
+"torque_use": {
+"hip": 1.0,
+"knee": 0.85,
+"ankle": 0.92
+},
+"at_limit_pct": {
+"hip": 0.0,
+"knee": 0.0,
+"ankle": 0.0
+},
+"plan_ext_max": 1.035,
+"plan_over_pct": 4.3
+}
+},
+{
+"name": "crouch +0.06 m",
+"case": "roof",
+"loaded": false,
+"crouch": 0.06,
+"result": {
+"walked": true,
+"fall": null,
+"tilt_max_deg": 2.4,
+"slip_max_m": 0.07,
+"foot_force_peak_kn": 180.1,
+"weight_kn": 37.6,
+"torque_use": {
+"hip": 0.77,
+"knee": 0.5,
+"ankle": 0.67
+},
+"at_limit_pct": {
+"hip": 0.0,
+"knee": 0.0,
+"ankle": 0.0
+},
+"plan_ext_max": 0.998,
+"plan_over_pct": 0.0
+}
+},
+{
+"name": "crouch +0.06 m",
+"case": "roof",
+"loaded": true,
+"crouch": 0.06,
+"result": {
+"walked": true,
+"fall": null,
+"tilt_max_deg": 1.7,
+"slip_max_m": 0.053,
+"foot_force_peak_kn": 321.3,
+"weight_kn": 46.3,
+"torque_use": {
+"hip": 0.93,
+"knee": 0.87,
+"ankle": 1.0
+},
+"at_limit_pct": {
+"hip": 0.0,
+"knee": 0.0,
+"ankle": 0.1
+},
+"plan_ext_max": 1.015,
+"plan_over_pct": 1.9
+}
+},
+{
+"name": "crouch +0.06 m",
+"case": "light",
+"loaded": false,
+"crouch": 0.06,
+"result": {
+"walked": true,
+"fall": null,
+"tilt_max_deg": 2.0,
+"slip_max_m": 0.051,
+"foot_force_peak_kn": 167.3,
+"weight_kn": 26.7,
+"torque_use": {
+"hip": 0.61,
+"knee": 0.38,
+"ankle": 0.6
+},
+"at_limit_pct": {
+"hip": 0.0,
+"knee": 0.0,
+"ankle": 0.0
+},
+"plan_ext_max": 0.989,
+"plan_over_pct": 0.0
+}
+},
+{
+"name": "crouch +0.06 m",
+"case": "light",
+"loaded": true,
+"crouch": 0.06,
+"result": {
+"walked": true,
+"fall": null,
+"tilt_max_deg": 2.4,
+"slip_max_m": 0.071,
+"foot_force_peak_kn": 87.3,
+"weight_kn": 35.4,
+"torque_use": {
+"hip": 1.0,
+"knee": 0.78,
+"ankle": 0.84
+},
+"at_limit_pct": {
+"hip": 0.0,
+"knee": 0.0,
+"ankle": 0.0
+},
+"plan_ext_max": 1.022,
+"plan_over_pct": 3.0
+}
+},
+{
+"name": "crouch +0.1 m",
+"case": "roof",
+"loaded": false,
+"crouch": 0.1,
+"result": {
+"walked": true,
+"fall": null,
+"tilt_max_deg": 2.0,
+"slip_max_m": 0.058,
+"foot_force_peak_kn": 150.2,
+"weight_kn": 37.6,
+"torque_use": {
+"hip": 0.75,
+"knee": 0.38,
+"ankle": 0.65
+},
+"at_limit_pct": {
+"hip": 0.0,
+"knee": 0.0,
+"ankle": 0.0
+},
+"plan_ext_max": 0.98,
+"plan_over_pct": 0.0
+}
+},
+{
+"name": "crouch +0.1 m",
+"case": "roof",
+"loaded": true,
+"crouch": 0.1,
+"result": {
+"walked": true,
+"fall": null,
+"tilt_max_deg": 2.9,
+"slip_max_m": 0.087,
+"foot_force_peak_kn": 144.5,
+"weight_kn": 46.3,
+"torque_use": {
+"hip": 0.91,
+"knee": 0.5,
+"ankle": 0.48
+},
+"at_limit_pct": {
+"hip": 0.0,
+"knee": 0.0,
+"ankle": 0.0
+},
+"plan_ext_max": 0.997,
+"plan_over_pct": 0.0
+}
+},
+{
+"name": "crouch +0.1 m",
+"case": "light",
+"loaded": false,
+"crouch": 0.1,
+"result": {
+"walked": true,
+"fall": null,
+"tilt_max_deg": 1.8,
+"slip_max_m": 0.043,
+"foot_force_peak_kn": 175.0,
+"weight_kn": 26.7,
+"torque_use": {
+"hip": 0.59,
+"knee": 0.32,
+"ankle": 0.59
+},
+"at_limit_pct": {
+"hip": 0.0,
+"knee": 0.0,
+"ankle": 0.0
+},
+"plan_ext_max": 0.97,
+"plan_over_pct": 0.0
+}
+},
+{
+"name": "crouch +0.1 m",
+"case": "light",
+"loaded": true,
+"crouch": 0.1,
+"result": {
+"walked": true,
+"fall": null,
+"tilt_max_deg": 2.4,
+"slip_max_m": 0.058,
+"foot_force_peak_kn": 87.3,
+"weight_kn": 35.4,
+"torque_use": {
+"hip": 0.86,
+"knee": 0.57,
+"ankle": 0.63
+},
+"at_limit_pct": {
+"hip": 0.0,
+"knee": 0.0,
+"ankle": 0.0
+},
+"plan_ext_max": 1.005,
+"plan_over_pct": 0.9
+}
+},
+{
+"name": "crouch +0.15 m",
+"case": "roof",
+"loaded": false,
+"crouch": 0.15,
+"result": {
+"walked": true,
+"fall": null,
+"tilt_max_deg": 2.8,
+"slip_max_m": 0.083,
+"foot_force_peak_kn": 180.2,
+"weight_kn": 37.6,
+"torque_use": {
+"hip": 0.73,
+"knee": 0.29,
+"ankle": 0.65
+},
+"at_limit_pct": {
+"hip": 0.0,
+"knee": 0.0,
+"ankle": 0.0
+},
+"plan_ext_max": 0.957,
+"plan_over_pct": 0.0
+}
+},
+{
+"name": "crouch +0.15 m",
+"case": "roof",
+"loaded": true,
+"crouch": 0.15,
+"result": {
+"walked": true,
+"fall": null,
+"tilt_max_deg": 3.5,
+"slip_max_m": 0.108,
+"foot_force_peak_kn": 251.4,
+"weight_kn": 46.3,
+"torque_use": {
+"hip": 0.88,
+"knee": 0.39,
+"ankle": 0.5
+},
+"at_limit_pct": {
+"hip": 0.0,
+"knee": 0.0,
+"ankle": 0.0
+},
+"plan_ext_max": 0.974,
+"plan_over_pct": 0.0
+}
+},
+{
+"name": "crouch +0.15 m",
+"case": "light",
+"loaded": false,
+"crouch": 0.15,
+"result": {
+"walked": true,
+"fall": null,
+"tilt_max_deg": 1.7,
+"slip_max_m": 0.049,
+"foot_force_peak_kn": 86.5,
+"weight_kn": 26.7,
+"torque_use": {
+"hip": 0.6,
+"knee": 0.24,
+"ankle": 0.58
+},
+"at_limit_pct": {
+"hip": 0.0,
+"knee": 0.0,
+"ankle": 0.0
+},
+"plan_ext_max": 0.947,
+"plan_over_pct": 0.0
+}
+},
+{
+"name": "crouch +0.15 m",
+"case": "light",
+"loaded": true,
+"crouch": 0.15,
+"result": {
+"walked": true,
+"fall": null,
+"tilt_max_deg": 2.9,
+"slip_max_m": 0.066,
+"foot_force_peak_kn": 242.0,
+"weight_kn": 35.4,
+"torque_use": {
+"hip": 0.66,
+"knee": 0.3,
+"ankle": 0.52
+},
+"at_limit_pct": {
+"hip": 0.0,
+"knee": 0.0,
+"ankle": 0.0
+},
+"plan_ext_max": 0.982,
+"plan_over_pct": 0.0
+}
+},
+{
+"name": "crouch +0.2 m",
+"case": "roof",
+"loaded": false,
+"crouch": 0.2,
+"result": {
+"walked": true,
+"fall": null,
+"tilt_max_deg": 3.3,
+"slip_max_m": 0.08,
+"foot_force_peak_kn": 741.6,
+"weight_kn": 37.6,
+"torque_use": {
+"hip": 0.71,
+"knee": 0.28,
+"ankle": 0.67
+},
+"at_limit_pct": {
+"hip": 0.0,
+"knee": 0.0,
+"ankle": 0.0
+},
+"plan_ext_max": 0.934,
+"plan_over_pct": 0.0
+}
+},
+{
+"name": "crouch +0.2 m",
+"case": "roof",
+"loaded": true,
+"crouch": 0.2,
+"result": {
+"walked": true,
+"fall": null,
+"tilt_max_deg": 4.0,
+"slip_max_m": 0.097,
+"foot_force_peak_kn": 277.4,
+"weight_kn": 46.3,
+"torque_use": {
+"hip": 0.86,
+"knee": 0.4,
+"ankle": 0.56
+},
+"at_limit_pct": {
+"hip": 0.0,
+"knee": 0.0,
+"ankle": 0.0
+},
+"plan_ext_max": 0.952,
+"plan_over_pct": 0.0
+}
+},
+{
+"name": "crouch +0.2 m",
+"case": "light",
+"loaded": false,
+"crouch": 0.2,
+"result": {
+"walked": true,
+"fall": null,
+"tilt_max_deg": 2.1,
+"slip_max_m": 0.044,
+"foot_force_peak_kn": 154.2,
+"weight_kn": 26.7,
+"torque_use": {
+"hip": 0.59,
+"knee": 0.19,
+"ankle": 0.59
+},
+"at_limit_pct": {
+"hip": 0.0,
+"knee": 0.0,
+"ankle": 0.0
+},
+"plan_ext_max": 0.924,
+"plan_over_pct": 0.0
+}
+},
+{
+"name": "crouch +0.2 m",
+"case": "light",
+"loaded": true,
+"crouch": 0.2,
+"result": {
+"walked": true,
+"fall": null,
+"tilt_max_deg": 3.2,
+"slip_max_m": 0.067,
+"foot_force_peak_kn": 518.0,
+"weight_kn": 35.4,
+"torque_use": {
+"hip": 0.66,
+"knee": 0.31,
+"ankle": 0.58
+},
+"at_limit_pct": {
+"hip": 0.0,
+"knee": 0.0,
+"ankle": 0.0
+},
+"plan_ext_max": 0.959,
+"plan_over_pct": 0.0
+}
+},
+{
+"name": "slope 12",
+"case": "roof",
+"loaded": false,
+"roll": 12,
+"result": {
+"walked": true,
+"fall": null,
+"tilt_max_deg": 1.6,
+"slip_max_m": 0.029,
+"foot_force_peak_kn": 194.9,
+"weight_kn": 37.6,
+"torque_use": {
+"hip": 0.77,
+"knee": 0.27,
+"ankle": 0.73
+},
+"at_limit_pct": {
+"hip": 0.0,
+"knee": 0.0,
+"ankle": 0.0
+},
+"plan_ext_max": 0.969,
+"plan_over_pct": 0.0
+}
+},
+{
+"name": "slope 12",
+"case": "roof",
+"loaded": true,
+"roll": 12,
+"result": {
+"walked": true,
+"fall": null,
+"tilt_max_deg": 1.8,
+"slip_max_m": 0.022,
+"foot_force_peak_kn": 65.7,
+"weight_kn": 46.3,
+"torque_use": {
+"hip": 0.93,
+"knee": 0.35,
+"ankle": 0.44
+},
+"at_limit_pct": {
+"hip": 0.0,
+"knee": 0.0,
+"ankle": 0.0
+},
+"plan_ext_max": 0.986,
+"plan_over_pct": 0.0
+}
+},
+{
+"name": "slope 12",
+"case": "light",
+"loaded": false,
+"roll": 12,
+"result": {
+"walked": true,
+"fall": null,
+"tilt_max_deg": 1.3,
+"slip_max_m": 0.033,
+"foot_force_peak_kn": 506.2,
+"weight_kn": 26.7,
+"torque_use": {
+"hip": 0.59,
+"knee": 0.18,
+"ankle": 0.6
+},
+"at_limit_pct": {
+"hip": 0.0,
+"knee": 0.0,
+"ankle": 0.0
+},
+"plan_ext_max": 0.958,
+"plan_over_pct": 0.0
+}
+},
+{
+"name": "slope 12",
+"case": "light",
+"loaded": true,
+"roll": 12,
+"result": {
+"walked": true,
+"fall": null,
+"tilt_max_deg": 1.3,
+"slip_max_m": 0.03,
+"foot_force_peak_kn": 176.3,
+"weight_kn": 35.4,
+"torque_use": {
+"hip": 0.69,
+"knee": 0.28,
+"ankle": 0.41
+},
+"at_limit_pct": {
+"hip": 0.0,
+"knee": 0.0,
+"ankle": 0.0
+},
+"plan_ext_max": 0.993,
+"plan_over_pct": 0.0
+}
+},
+{
+"name": "slope 14",
+"case": "roof",
+"loaded": false,
+"roll": 14,
+"result": {
+"walked": true,
+"fall": null,
+"tilt_max_deg": 1.5,
+"slip_max_m": 0.026,
+"foot_force_peak_kn": 119.3,
+"weight_kn": 37.6,
+"torque_use": {
+"hip": 0.78,
+"knee": 0.27,
+"ankle": 0.78
+},
+"at_limit_pct": {
+"hip": 0.0,
+"knee": 0.0,
+"ankle": 0.0
+},
+"plan_ext_max": 0.982,
+"plan_over_pct": 0.0
+}
+},
+{
+"name": "slope 14",
+"case": "roof",
+"loaded": true,
+"roll": 14,
+"result": {
+"walked": true,
+"fall": null,
+"tilt_max_deg": 1.8,
+"slip_max_m": 0.029,
+"foot_force_peak_kn": 125.1,
+"weight_kn": 46.3,
+"torque_use": {
+"hip": 0.94,
+"knee": 0.36,
+"ankle": 0.59
+},
+"at_limit_pct": {
+"hip": 0.0,
+"knee": 0.0,
+"ankle": 0.0
+},
+"plan_ext_max": 1.0,
+"plan_over_pct": 0.2
+}
+},
+{
+"name": "slope 14",
+"case": "light",
+"loaded": false,
+"roll": 14,
+"result": {
+"walked": true,
+"fall": null,
+"tilt_max_deg": 1.2,
+"slip_max_m": 0.031,
+"foot_force_peak_kn": 314.0,
+"weight_kn": 26.7,
+"torque_use": {
+"hip": 0.59,
+"knee": 0.26,
+"ankle": 0.59
+},
+"at_limit_pct": {
+"hip": 0.0,
+"knee": 0.0,
+"ankle": 0.0
+},
+"plan_ext_max": 0.972,
+"plan_over_pct": 0.0
+}
+},
+{
+"name": "slope 14",
+"case": "light",
+"loaded": true,
+"roll": 14,
+"result": {
+"walked": true,
+"fall": null,
+"tilt_max_deg": 1.4,
+"slip_max_m": 0.026,
+"foot_force_peak_kn": 212.8,
+"weight_kn": 35.4,
+"torque_use": {
+"hip": 1.0,
+"knee": 0.83,
+"ankle": 0.86
+},
+"at_limit_pct": {
+"hip": 0.0,
+"knee": 0.0,
+"ankle": 0.0
+},
+"plan_ext_max": 1.007,
+"plan_over_pct": 1.1
+}
+},
+{
+"name": "slope 16",
+"case": "roof",
+"loaded": false,
+"roll": 16,
+"result": {
+"walked": true,
+"fall": null,
+"tilt_max_deg": 1.9,
+"slip_max_m": 0.031,
+"foot_force_peak_kn": 246.8,
+"weight_kn": 37.6,
+"torque_use": {
+"hip": 0.78,
+"knee": 0.34,
+"ankle": 0.81
+},
+"at_limit_pct": {
+"hip": 0.0,
+"knee": 0.0,
+"ankle": 0.0
+},
+"plan_ext_max": 0.997,
+"plan_over_pct": 0.0
+}
+},
+{
+"name": "slope 16",
+"case": "roof",
+"loaded": true,
+"roll": 16,
+"result": {
+"walked": true,
+"fall": null,
+"tilt_max_deg": 2.3,
+"slip_max_m": 0.028,
+"foot_force_peak_kn": 378.1,
+"weight_kn": 46.3,
+"torque_use": {
+"hip": 0.95,
+"knee": 0.62,
+"ankle": 1.0
+},
+"at_limit_pct": {
+"hip": 0.0,
+"knee": 0.0,
+"ankle": 0.0
+},
+"plan_ext_max": 1.013,
+"plan_over_pct": 1.7
+}
+},
+{
+"name": "slope 16",
+"case": "light",
+"loaded": false,
+"roll": 16,
+"result": {
+"walked": true,
+"fall": null,
+"tilt_max_deg": 1.5,
+"slip_max_m": 0.04,
+"foot_force_peak_kn": 130.6,
+"weight_kn": 26.7,
+"torque_use": {
+"hip": 0.59,
+"knee": 0.29,
+"ankle": 0.6
+},
+"at_limit_pct": {
+"hip": 0.0,
+"knee": 0.0,
+"ankle": 0.0
+},
+"plan_ext_max": 0.987,
+"plan_over_pct": 0.0
+}
+},
+{
+"name": "slope 16",
+"case": "light",
+"loaded": true,
+"roll": 16,
+"result": {
+"walked": true,
+"fall": null,
+"tilt_max_deg": 1.3,
+"slip_max_m": 0.04,
+"foot_force_peak_kn": 198.3,
+"weight_kn": 35.4,
+"torque_use": {
+"hip": 1.0,
+"knee": 1.0,
+"ankle": 1.0
+},
+"at_limit_pct": {
+"hip": 0.0,
+"knee": 0.0,
+"ankle": 0.0
+},
+"plan_ext_max": 1.02,
+"plan_over_pct": 2.8
+}
+},
+{
+"name": "slope 18",
+"case": "roof",
+"loaded": false,
+"roll": 18,
+"result": {
+"walked": true,
+"fall": null,
+"tilt_max_deg": 11.0,
+"slip_max_m": 0.143,
+"foot_force_peak_kn": 132.5,
+"weight_kn": 37.6,
+"torque_use": {
+"hip": 0.92,
+"knee": 0.66,
+"ankle": 1.0
+},
+"at_limit_pct": {
+"hip": 0.0,
+"knee": 0.0,
+"ankle": 0.0
+},
+"plan_ext_max": 1.011,
+"plan_over_pct": 1.2
+}
+},
+{
+"name": "slope 18",
+"case": "roof",
+"loaded": true,
+"roll": 18,
+"result": {
+"walked": true,
+"fall": null,
+"tilt_max_deg": 3.0,
+"slip_max_m": 0.049,
+"foot_force_peak_kn": 465.7,
+"weight_kn": 46.3,
+"torque_use": {
+"hip": 1.0,
+"knee": 0.85,
+"ankle": 1.0
+},
+"at_limit_pct": {
+"hip": 0.0,
+"knee": 0.0,
+"ankle": 0.1
+},
+"plan_ext_max": 1.027,
+"plan_over_pct": 3.5
+}
+},
+{
+"name": "slope 18",
+"case": "light",
+"loaded": false,
+"roll": 18,
+"result": {
+"walked": true,
+"fall": null,
+"tilt_max_deg": 2.1,
+"slip_max_m": 0.041,
+"foot_force_peak_kn": 1391.8,
+"weight_kn": 26.7,
+"torque_use": {
+"hip": 0.58,
+"knee": 0.57,
+"ankle": 0.77
+},
+"at_limit_pct": {
+"hip": 0.0,
+"knee": 0.0,
+"ankle": 0.0
+},
+"plan_ext_max": 1.002,
+"plan_over_pct": 0.4
+}
+},
+{
+"name": "slope 18",
+"case": "light",
+"loaded": true,
+"roll": 18,
+"result": {
+"walked": true,
+"fall": null,
+"tilt_max_deg": 1.4,
+"slip_max_m": 0.06,
+"foot_force_peak_kn": 116.2,
+"weight_kn": 35.4,
+"torque_use": {
+"hip": 1.0,
+"knee": 1.0,
+"ankle": 1.0
+},
+"at_limit_pct": {
+"hip": 0.0,
+"knee": 0.0,
+"ankle": 0.0
+},
+"plan_ext_max": 1.034,
+"plan_over_pct": 4.3
+}
+},
+{
+"name": "slope -20",
+"case": "roof",
+"loaded": false,
+"roll": -20,
+"result": {
+"walked": true,
+"fall": null,
+"tilt_max_deg": 1.6,
+"slip_max_m": 0.026,
+"foot_force_peak_kn": 98.6,
+"weight_kn": 37.6,
+"torque_use": {
+"hip": 0.78,
+"knee": 0.29,
+"ankle": 0.66
+},
+"at_limit_pct": {
+"hip": 0.0,
+"knee": 0.0,
+"ankle": 0.0
+},
+"plan_ext_max": 0.984,
+"plan_over_pct": 0.0
+}
+},
+{
+"name": "slope -20",
+"case": "roof",
+"loaded": true,
+"roll": -20,
+"result": {
+"walked": true,
+"fall": null,
+"tilt_max_deg": 2.8,
+"slip_max_m": 0.032,
+"foot_force_peak_kn": 134.3,
+"weight_kn": 46.3,
+"torque_use": {
+"hip": 0.96,
+"knee": 0.38,
+"ankle": 0.68
+},
+"at_limit_pct": {
+"hip": 0.0,
+"knee": 0.0,
+"ankle": 0.0
+},
+"plan_ext_max": 0.997,
+"plan_over_pct": 0.0
+}
+},
+{
+"name": "slope -20",
+"case": "light",
+"loaded": false,
+"roll": -20,
+"result": {
+"walked": true,
+"fall": null,
+"tilt_max_deg": 1.7,
+"slip_max_m": 0.04,
+"foot_force_peak_kn": 234.8,
+"weight_kn": 26.7,
+"torque_use": {
+"hip": 0.57,
+"knee": 0.4,
+"ankle": 0.59
+},
+"at_limit_pct": {
+"hip": 0.0,
+"knee": 0.0,
+"ankle": 0.0
+},
+"plan_ext_max": 0.997,
+"plan_over_pct": 0.0
+}
+},
+{
+"name": "slope -20",
+"case": "light",
+"loaded": true,
+"roll": -20,
+"result": {
+"walked": true,
+"fall": null,
+"tilt_max_deg": 1.7,
+"slip_max_m": 0.028,
+"foot_force_peak_kn": 95.8,
+"weight_kn": 35.4,
+"torque_use": {
+"hip": 0.71,
+"knee": 0.48,
+"ankle": 0.45
+},
+"at_limit_pct": {
+"hip": 0.0,
+"knee": 0.0,
+"ankle": 0.0
+},
+"plan_ext_max": 1.0,
+"plan_over_pct": 0.5
+}
+},
+{
+"name": "old pack nudge CoM +1cm",
+"case": "roof",
+"loaded": false,
+"pack": 0,
+"df": 0.01,
+"result": {
+"walked": true,
+"fall": null,
+"tilt_max_deg": 1.9,
+"slip_max_m": 0.04,
+"foot_force_peak_kn": 240.4,
+"weight_kn": 45.0,
+"torque_use": {
+"hip": 0.97,
+"knee": 0.69,
+"ankle": 1.0
+},
+"at_limit_pct": {
+"hip": 0.0,
+"knee": 0.0,
+"ankle": 0.0
+},
+"plan_ext_max": 1.005,
+"plan_over_pct": 0.9
+}
+},
+{
+"name": "old pack nudge CoM +1cm",
+"case": "roof",
+"loaded": true,
+"pack": 0,
+"df": 0.01,
+"result": {
+"walked": true,
+"fall": null,
+"tilt_max_deg": 2.0,
+"slip_max_m": 0.052,
+"foot_force_peak_kn": 196.8,
+"weight_kn": 53.7,
+"torque_use": {
+"hip": 1.0,
+"knee": 0.83,
+"ankle": 1.0
+},
+"at_limit_pct": {
+"hip": 0.1,
+"knee": 0.0,
+"ankle": 0.0
+},
+"plan_ext_max": 1.018,
+"plan_over_pct": 3.2
+}
+},
+{
+"name": "old pack nudge CoM +1cm",
+"case": "light",
+"loaded": false,
+"pack": 0,
+"df": 0.01,
+"result": {
+"walked": true,
+"fall": null,
+"tilt_max_deg": 8.4,
+"slip_max_m": 0.139,
+"foot_force_peak_kn": 238.1,
+"weight_kn": 23.2,
+"torque_use": {
+"hip": 1.0,
+"knee": 1.0,
+"ankle": 1.0
+},
+"at_limit_pct": {
+"hip": 0.1,
+"knee": 0.0,
+"ankle": 0.1
+},
+"plan_ext_max": 1.045,
+"plan_over_pct": 4.1
+}
+},
+{
+"name": "old pack nudge CoM +1cm",
+"case": "light",
+"loaded": true,
+"pack": 0,
+"df": 0.01,
+"result": {
+"walked": true,
+"fall": null,
+"tilt_max_deg": 4.0,
+"slip_max_m": 0.109,
+"foot_force_peak_kn": 685.9,
+"weight_kn": 32.0,
+"torque_use": {
+"hip": 1.0,
+"knee": 1.0,
+"ankle": 1.0
+},
+"at_limit_pct": {
+"hip": 0.1,
+"knee": 0.0,
+"ankle": 0.1
+},
+"plan_ext_max": 1.08,
+"plan_over_pct": 27.9
+}
+},
+{
+"name": "old pack nudge CoM -1cm",
+"case": "roof",
+"loaded": false,
+"pack": 0,
+"df": -0.01,
+"result": {
+"walked": true,
+"fall": null,
+"tilt_max_deg": 3.0,
+"slip_max_m": 0.032,
+"foot_force_peak_kn": 251.8,
+"weight_kn": 45.0,
+"torque_use": {
+"hip": 0.97,
+"knee": 0.68,
+"ankle": 0.72
+},
+"at_limit_pct": {
+"hip": 0.0,
+"knee": 0.0,
+"ankle": 0.0
+},
+"plan_ext_max": 1.004,
+"plan_over_pct": 0.7
+}
+},
+{
+"name": "old pack nudge CoM -1cm",
+"case": "roof",
+"loaded": true,
+"pack": 0,
+"df": -0.01,
+"result": {
+"walked": true,
+"fall": null,
+"tilt_max_deg": 2.0,
+"slip_max_m": 0.053,
+"foot_force_peak_kn": 142.2,
+"weight_kn": 53.7,
+"torque_use": {
+"hip": 1.0,
+"knee": 0.73,
+"ankle": 0.74
+},
+"at_limit_pct": {
+"hip": 0.1,
+"knee": 0.0,
+"ankle": 0.0
+},
+"plan_ext_max": 1.016,
+"plan_over_pct": 3.0
+}
+},
+{
+"name": "old pack nudge CoM -1cm",
+"case": "light",
+"loaded": false,
+"pack": 0,
+"df": -0.01,
+"result": {
+"walked": true,
+"fall": null,
+"tilt_max_deg": 10.3,
+"slip_max_m": 0.137,
+"foot_force_peak_kn": 461.1,
+"weight_kn": 23.2,
+"torque_use": {
+"hip": 1.0,
+"knee": 1.0,
+"ankle": 1.0
+},
+"at_limit_pct": {
+"hip": 0.1,
+"knee": 0.0,
+"ankle": 0.0
+},
+"plan_ext_max": 1.042,
+"plan_over_pct": 3.9
+}
+},
+{
+"name": "old pack nudge CoM -1cm",
+"case": "light",
+"loaded": true,
+"pack": 0,
+"df": -0.01,
+"result": {
+"walked": true,
+"fall": null,
+"tilt_max_deg": 4.1,
+"slip_max_m": 0.11,
+"foot_force_peak_kn": 284.8,
+"weight_kn": 32.0,
+"torque_use": {
+"hip": 1.0,
+"knee": 1.0,
+"ankle": 1.0
+},
+"at_limit_pct": {
+"hip": 0.1,
+"knee": 0.1,
+"ankle": 0.1
+},
+"plan_ext_max": 1.077,
+"plan_over_pct": 26.9
+}
+},
+{
+"name": "old pack +1% mass",
+"case": "roof",
+"loaded": false,
+"pack": 0,
+"dm": 40,
+"result": {
+"walked": true,
+"fall": null,
+"tilt_max_deg": 2.1,
+"slip_max_m": 0.031,
+"foot_force_peak_kn": 157.2,
+"weight_kn": 45.4,
+"torque_use": {
+"hip": 0.98,
+"knee": 0.72,
+"ankle": 1.0
+},
+"at_limit_pct": {
+"hip": 0.0,
+"knee": 0.0,
+"ankle": 0.0
+},
+"plan_ext_max": 1.004,
+"plan_over_pct": 0.7
+}
+},
+{
+"name": "old pack +1% mass",
+"case": "roof",
+"loaded": true,
+"pack": 0,
+"dm": 40,
+"result": {
+"walked": true,
+"fall": null,
+"tilt_max_deg": 2.1,
+"slip_max_m": 0.064,
+"foot_force_peak_kn": 223.5,
+"weight_kn": 54.1,
+"torque_use": {
+"hip": 1.0,
+"knee": 0.77,
+"ankle": 1.0
+},
+"at_limit_pct": {
+"hip": 0.1,
+"knee": 0.0,
+"ankle": 0.0
+},
+"plan_ext_max": 1.016,
+"plan_over_pct": 3.1
+}
+},
+{
+"name": "old pack +1% mass",
+"case": "light",
+"loaded": false,
+"pack": 0,
+"dm": 40,
+"result": {
+"walked": true,
+"fall": null,
+"tilt_max_deg": 10.1,
+"slip_max_m": 0.146,
+"foot_force_peak_kn": 245.1,
+"weight_kn": 23.6,
+"torque_use": {
+"hip": 1.0,
+"knee": 1.0,
+"ankle": 1.0
+},
+"at_limit_pct": {
+"hip": 0.1,
+"knee": 0.0,
+"ankle": 0.1
+},
+"plan_ext_max": 1.043,
+"plan_over_pct": 4.0
+}
+},
+{
+"name": "old pack +1% mass",
+"case": "light",
+"loaded": true,
+"pack": 0,
+"dm": 40,
+"result": {
+"walked": true,
+"fall": null,
+"tilt_max_deg": 4.0,
+"slip_max_m": 0.11,
+"foot_force_peak_kn": 192.7,
+"weight_kn": 32.4,
+"torque_use": {
+"hip": 1.0,
+"knee": 1.0,
+"ankle": 1.0
+},
+"at_limit_pct": {
+"hip": 0.1,
+"knee": 0.1,
+"ankle": 0.1
+},
+"plan_ext_max": 1.077,
+"plan_over_pct": 27.0
+}
+},
+{
+"name": "old pack crouch +.01",
+"case": "roof",
+"loaded": false,
+"pack": 0,
+"crouch": 0.01,
+"result": {
+"walked": true,
+"fall": null,
+"tilt_max_deg": 2.9,
+"slip_max_m": 0.047,
+"foot_force_peak_kn": 172.6,
+"weight_kn": 45.0,
+"torque_use": {
+"hip": 0.96,
+"knee": 0.37,
+"ankle": 0.79
+},
+"at_limit_pct": {
+"hip": 0.0,
+"knee": 0.0,
+"ankle": 0.0
+},
+"plan_ext_max": 1.0,
+"plan_over_pct": 0.1
+}
+},
+{
+"name": "old pack crouch +.01",
+"case": "roof",
+"loaded": true,
+"pack": 0,
+"crouch": 0.01,
+"result": {
+"walked": true,
+"fall": null,
+"tilt_max_deg": 1.9,
+"slip_max_m": 0.06,
+"foot_force_peak_kn": 133.2,
+"weight_kn": 53.7,
+"torque_use": {
+"hip": 1.0,
+"knee": 0.57,
+"ankle": 1.0
+},
+"at_limit_pct": {
+"hip": 0.1,
+"knee": 0.0,
+"ankle": 0.0
+},
+"plan_ext_max": 1.012,
+"plan_over_pct": 2.4
+}
+},
+{
+"name": "old pack crouch +.01",
+"case": "light",
+"loaded": false,
+"pack": 0,
+"crouch": 0.01,
+"result": {
+"walked": true,
+"fall": null,
+"tilt_max_deg": 2.6,
+"slip_max_m": 0.077,
+"foot_force_peak_kn": 396.3,
+"weight_kn": 23.2,
+"torque_use": {
+"hip": 1.0,
+"knee": 1.0,
+"ankle": 1.0
+},
+"at_limit_pct": {
+"hip": 0.1,
+"knee": 0.0,
+"ankle": 0.0
+},
+"plan_ext_max": 1.039,
+"plan_over_pct": 3.5
+}
+},
+{
+"name": "old pack crouch +.01",
+"case": "light",
+"loaded": true,
+"pack": 0,
+"crouch": 0.01,
+"result": {
+"walked": true,
+"fall": null,
+"tilt_max_deg": 3.0,
+"slip_max_m": 0.078,
+"foot_force_peak_kn": 724.3,
+"weight_kn": 32.0,
+"torque_use": {
+"hip": 1.0,
+"knee": 1.0,
+"ankle": 1.0
+},
+"at_limit_pct": {
+"hip": 0.1,
+"knee": 0.1,
+"ankle": 0.2
+},
+"plan_ext_max": 1.074,
+"plan_over_pct": 24.0
+}
+},
+{
+"name": "old pack friction .95",
+"case": "roof",
+"loaded": false,
+"pack": 0,
+"mu": 0.95,
+"result": {
+"walked": true,
+"fall": null,
+"tilt_max_deg": 2.1,
+"slip_max_m": 0.035,
+"foot_force_peak_kn": 651.1,
+"weight_kn": 45.0,
+"torque_use": {
+"hip": 0.97,
+"knee": 0.66,
+"ankle": 1.0
+},
+"at_limit_pct": {
+"hip": 0.0,
+"knee": 0.0,
+"ankle": 0.1
+},
+"plan_ext_max": 1.005,
+"plan_over_pct": 0.7
+}
+},
+{
+"name": "old pack friction .95",
+"case": "roof",
+"loaded": true,
+"pack": 0,
+"mu": 0.95,
+"result": {
+"walked": true,
+"fall": null,
+"tilt_max_deg": 2.0,
+"slip_max_m": 0.044,
+"foot_force_peak_kn": 126.6,
+"weight_kn": 53.7,
+"torque_use": {
+"hip": 1.0,
+"knee": 0.62,
+"ankle": 0.85
+},
+"at_limit_pct": {
+"hip": 0.1,
+"knee": 0.0,
+"ankle": 0.0
+},
+"plan_ext_max": 1.017,
+"plan_over_pct": 3.1
+}
+},
+{
+"name": "old pack friction .95",
+"case": "light",
+"loaded": false,
+"pack": 0,
+"mu": 0.95,
+"result": {
+"walked": false,
+"fall": {
+"t": 5.81,
+"why": "drop"
+},
+"tilt_max_deg": 23.0,
+"slip_max_m": 0.302,
+"foot_force_peak_kn": 967.2,
+"weight_kn": 23.2,
+"torque_use": {
+"hip": 1.0,
+"knee": 1.0,
+"ankle": 1.0
+},
+"at_limit_pct": {
+"hip": 1.3,
+"knee": 0.2,
+"ankle": 0.2
+},
+"plan_ext_max": 1.043,
+"plan_over_pct": 4.0
+}
+},
+{
+"name": "old pack friction .95",
+"case": "light",
+"loaded": true,
+"pack": 0,
+"mu": 0.95,
+"result": {
+"walked": true,
+"fall": null,
+"tilt_max_deg": 4.0,
+"slip_max_m": 0.11,
+"foot_force_peak_kn": 573.2,
+"weight_kn": 32.0,
+"torque_use": {
+"hip": 1.0,
+"knee": 0.98,
+"ankle": 1.0
+},
+"at_limit_pct": {
+"hip": 0.1,
+"knee": 0.0,
+"ankle": 0.1
+},
+"plan_ext_max": 1.079,
+"plan_over_pct": 27.4
+}
+}
+]

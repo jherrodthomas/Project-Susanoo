@@ -45,7 +45,7 @@ The figures on the repository front page: the banner rendered from the project C
 
 | File | Title | Front-page section | Records read | Size |
 |---|---|---|---|---|
-| [`banner.svg`](../readme/banner.svg) | Project Susanoo | Top of page | `cad/metrics.json`, `cad/renders/blender` | 416 KB |
+| [`banner.svg`](../readme/banner.svg) | Project Susanoo | Top of page | `cad/cl06c/metrics.json`, `cad/cl06c/renders` | 433 KB |
 | [`at-a-glance.svg`](../readme/at-a-glance.svg) | Figure 1 · Project at a glance | By the numbers | `architecture/item-definition.yaml`, `concept`, `integrations/px4`, `models/sysml/model`, `requirements`, `safety/hazards`, `safety/mil-std-882e`, `safety/software`, `sim/results/search-SF-01.json`, `sim/results/uav`, `sim/results/uav/summary.md`, `standards/tailoring/mil-std-882e.yaml` | 14 KB |
 | [`risk-matrix.svg`](../readme/risk-matrix.svg) | Figure 2 · Where the hazards sit on the risk matrix | Where the risk is | `safety/hazards`, `standards/mil-std-882e/model.yaml` | 40 KB |
 | [`simulation.svg`](../readme/simulation.svg) | Figure 3 · What the simulations found | What simulation found | `sim/results`, `sim/results/search-SF-01.json`, `sim/results/uav`, `sim/results/uav/summary.md` | 17 KB |
@@ -99,8 +99,8 @@ The figures on the repository front page: the banner rendered from the project C
 | Input | Source |
 |---|---|
 | `architecture/item-definition.yaml` | record or result |
-| `cad/metrics.json` | record or result |
-| `cad/renders/blender` | record or result |
+| `cad/cl06c/metrics.json` | record or result |
+| `cad/cl06c/renders` | record or result |
 | `concept` | record or result |
 | `decisions/register.yaml` | record or result |
 | `integrations/px4` | record or result |

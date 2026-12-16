@@ -52,6 +52,8 @@ own_standard:            # folders whose READMEs follow framework/documentation-
   - "safety/mil-std-882e/**"
   - cad                  # SUS-CAD-001: renders, drawings and layout tables (partly built by tools/cad/readme.py)
   - cad/concept-art      # hand-written page with a generated section (tools/figures/art_readme.py)
+  - cad/cl06c            # proposed redesign: hand-written page with its own pictures
+  - cad/cl06c/animations # hand-written page, one row per clip
   - requirements           # generated READMEs with block, boundary, SysML and I/O figures (tools/figures/*_readme.py)
   - verification
   - changes
@@ -76,6 +78,8 @@ exempt:                  # tests, tooling internals, figure stores shown by the 
   - ".claude"
   - ".claude/**"
   - "tools/**"
+  - "cad/cl06c/cl06c-sim/*_runs"   # raw drone simulation logs
+  - cad/cl06c/power-pack/mockups   # shown by the power pack page
 
 folders:
   architecture/trades:
@@ -87,6 +91,64 @@ folders:
     links:
       - {text: Trade Studies (wiki page), href: docs/wiki/Trade-Studies.md}
       - {text: Trade-study decision process, href: concept/trade-studies.md}
+
+  cad/cl06c/cl06c-sim:
+    title: CL-06C simulations
+    purpose: >-
+      Boarding, kneeling, walking and drone-landing simulations of the proposed CL-06C suit: code, results and one log
+      per drone flight. Synthetic, no evidence credit.
+    hero: {img: cad/cl06c/cl06c-sim/camera-view-0.22.png, caption: "Simulated drone camera view 0.22 m above the dock"}
+    links:
+      - {text: Results, href: cad/cl06c/cl06c-sim/RESULTS.md}
+      - {text: CL-06C overview, href: cad/cl06c/README.md}
+
+  cad/cl06c/power-pack:
+    title: CL-06C power pack and walking study
+    purpose: >-
+      The diesel-electric hybrid pack (research, sizing, layout, mockups), and the study of walking and turning on
+      rubble and slopes with simulated sensor errors. The mockups show the earlier air inlet and exhaust route. Synthetic, no evidence credit.
+    hero: {img: cad/cl06c/power-pack/mockups/2-inside.png, caption: "Inside the power pack (mockup)"}
+    gallery:
+      - {img: cad/cl06c/power-pack/mockups/1-outside-rear.png, caption: "From outside"}
+      - {img: cad/cl06c/power-pack/mockups/3-service.png, caption: "Service access"}
+      - {img: cad/cl06c/power-pack/mockups/5-kneeling.png, caption: "Kneeling"}
+    links:
+      - {text: Power pack design, href: cad/cl06c/power-pack/POWER-PACK.md}
+      - {text: Walking and turning study, href: cad/cl06c/power-pack/CROSS-SLOPE.md}
+      - {text: CL-06C overview, href: cad/cl06c/README.md}
+
+  cad/cl06c/renders:
+    title: CL-06C renders
+    purpose: >-
+      Blender pictures of the proposed CL-06C suit, posed from its CAD source by `pose.py` and drawn by `render.py`.
+      For communication, not engineering.
+    hero: {img: cad/cl06c/renders/CL-06C-hero.jpg, caption: "CL-06C"}
+    gallery_glob: cad/cl06c/renders/*.jpg
+    links:
+      - {text: CL-06C overview, href: cad/cl06c/README.md}
+
+  cad/cl06c/sus-a1-uav:
+    title: CL-06C drone and dock
+    purpose: >-
+      Onshape FeatureScript source, sizing and build guide of the SUS-A1 drone and its dock. Concept draft: nothing has
+      been built or flown.
+    hero: {img: cad/cl06c/sus-a1-uav/uav-docked.jpg, caption: "Drone on its dock"}
+    gallery:
+      - {img: cad/cl06c/sus-a1-uav/uav-front.jpg, caption: "Front"}
+      - {img: cad/cl06c/sus-a1-uav/uav-launch.jpg, caption: "Above the dock, fairing off"}
+    links:
+      - {text: Build guide, href: cad/cl06c/sus-a1-uav/BUILD-GUIDE.md}
+      - {text: CL-06C overview, href: cad/cl06c/README.md}
+
+  cad/cl06c/susanoo-cl06:
+    title: CL-06C suit CAD source
+    purpose: >-
+      Onshape FeatureScript source of the suit. `susanoo_cl06c.fs` is the current version; `susanoo_cl06.fs` and
+      `susanoo_cl06b.fs` are the two before it. Concept shapes, not a design.
+    hero: {img: cad/cl06c/susanoo-cl06/cl06c-standing.jpg, caption: "CL-06C in Onshape"}
+    gallery_glob: cad/cl06c/susanoo-cl06/*.{jpg,png}
+    links:
+      - {text: CL-06C overview, href: cad/cl06c/README.md}
 
 
 

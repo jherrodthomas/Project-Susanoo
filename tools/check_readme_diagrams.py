@@ -82,7 +82,9 @@ ENFORCED = {
     "cad/renders": {"skip_dirs": {"blender", "figures"}, "generator": ["tools/figures/renders_readme.py", "--check"]},
     "cad/concept-art": {"skip_dirs": {"figures"}, "generator": ["tools/figures/art_readme.py", "--check"]},
     "cad/renders/blender": {"skip_dirs": {"figures"}, "generator": ["tools/figures/blender_readme.py", "--check"]},
-    "cad": {"skip_dirs": {"concept-art", "drawings", "figures", "params", "renders"},
+    # cad/cl06c/ is the proposed CL-06C redesign (DQ-032, open): hand-written pages with their own pictures, not yet
+    # brought onto the folder README standard.
+    "cad": {"skip_dirs": {"cl06c", "concept-art", "drawings", "figures", "params", "renders"},
             "generator": ["tools/figures/cad_readme.py", "--check"],
             "extra_generators": [["tools/cad/readme.py", "--check"]]},
     # Generated README of the PX4 SITL harness (sim/ skips its subfolders; this one has its own page).

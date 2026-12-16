@@ -388,7 +388,7 @@ package ReviewRenders {
     part blenderCl05Hero : BlenderRender {
         attribute :>> fileName = "CL-05-hero.jpg";
         attribute :>> producer = "tools/cad/blender_render.py";
-        attribute :>> shownByPages = 5;
+        attribute :>> shownByPages = 4;
         attribute :>> shot = "hero";
         attribute :>> livery = "industrial";
         attribute :>> sourceLayout = "CL-05";
@@ -396,7 +396,7 @@ package ReviewRenders {
     part blenderCl05HeroMilitary : BlenderRender {
         attribute :>> fileName = "CL-05-hero-military.jpg";
         attribute :>> producer = "tools/cad/blender_render.py";
-        attribute :>> shownByPages = 5;
+        attribute :>> shownByPages = 4;
         attribute :>> shot = "hero";
         attribute :>> livery = "military";
         attribute :>> sourceLayout = "CL-05";
@@ -420,7 +420,7 @@ package ReviewRenders {
     part blenderCl05Kneel : BlenderRender {
         attribute :>> fileName = "CL-05-kneel.jpg";
         attribute :>> producer = "tools/cad/blender_render.py";
-        attribute :>> shownByPages = 5;
+        attribute :>> shownByPages = 4;
         attribute :>> shot = "kneel";
         attribute :>> livery = "industrial";
         attribute :>> sourceLayout = "CL-05-kneel";

@@ -63,6 +63,12 @@ What to look for in the review:
 
 Metric definitions: *static margin* is the shortest horizontal distance from the centre of gravity to the edge of the support polygon (the convex hull of the ground contacts); *static tip angle* is the angle whose tangent is margin ÷ CG height; *placeholder mass* comes from solid volumes times the effective densities in [`params/common.yaml`](params/common.yaml). Values marked ⚠, or drawn in red on the images, are below 0.3 m static margin or 1.0 m rotor clearance, the provisional review flags. They are not requirements. Static margin is a standstill measure only: walking needs a dynamic stability analysis.
 
+### CL-06C, the proposed redesign
+
+[![CL-06C standing, with a 1.75 m person for scale](cl06c/renders/CL-06C-hero.jpg)](cl06c/README.md)
+
+[CL-06C](cl06c/README.md) is a newer concept drawn in Onshape: a faceted cockpit pod, the UAV dock in the roof and a hybrid power pack on the back. It is not built by the FreeCAD pipeline, so it is not in the tables below. CL-05 stays the reference layout until the project lead decides (DQ-032).
+
 ## 2. Reference layout CL-05
 
 Rendered with Blender 5.3 (Cycles) by [`tools/cad/blender_render.py`](../tools/cad/blender_render.py) from exactly the meshes the metrics and drawing sheets use; only materials, daylight and camera are added. Concept renders for communication: placeholder geometry, not a design, and not AI-generated.
@@ -320,7 +326,7 @@ This folder holds the concept layouts of SUS-M1 (SUS-CAD-001): parameters, the m
 | Claws | HAZ-MAN-001, SYS-017 |
 | Carry pose | SYS-019, HAZ-MAN-002, SYS-008, DQ-011, HAZ-WLK-002 |
 
-Records that cite the CAD: 12 hazards (HAZ-DCK-001, HAZ-GSE-001, HAZ-INT-001, HAZ-MAN-001, HAZ-MAN-002, HAZ-PIL-001, HAZ-PIL-003, HAZ-PIL-004, HAZ-PIL-005, HAZ-PIL-006, HAZ-WLK-002, HAZ-WLK-003), 5 requirements (SYS-016, SYS-017, SYS-018, SYS-019, SYS-020) and 11 decisions (DQ-013, DQ-014, DQ-015, DQ-022, DQ-023, DQ-024, DQ-025, DQ-026, DQ-027, DQ-029, DQ-030).
+Records that cite the CAD: 12 hazards (HAZ-DCK-001, HAZ-GSE-001, HAZ-INT-001, HAZ-MAN-001, HAZ-MAN-002, HAZ-PIL-001, HAZ-PIL-003, HAZ-PIL-004, HAZ-PIL-005, HAZ-PIL-006, HAZ-WLK-002, HAZ-WLK-003), 5 requirements (SYS-016, SYS-017, SYS-018, SYS-019, SYS-020) and 12 decisions (DQ-013, DQ-014, DQ-015, DQ-022, DQ-023, DQ-024, DQ-025, DQ-026, DQ-027, DQ-029, DQ-030, DQ-032).
 
 ## Block diagram
 
@@ -355,7 +361,7 @@ Records that cite the CAD: 12 hazards (HAZ-DCK-001, HAZ-GSE-001, HAZ-INT-001, HA
 
 | Input | Source |
 |---|---|
-| Lead's decisions (DQ-013, DQ-014, DQ-015, DQ-022, DQ-023, DQ-024, DQ-025, DQ-026, DQ-027, DQ-029, DQ-030) | [Decision register](../decisions/README.md) |
+| Lead's decisions (DQ-013, DQ-014, DQ-015, DQ-022, DQ-023, DQ-024, DQ-025, DQ-026, DQ-027, DQ-029, DQ-030, DQ-032) | [Decision register](../decisions/README.md) |
 | Layout parameters | [`params/`](params/README.md) |
 | CAD and render tools | FreeCAD, build123d, Blender ([`tools/cad/`](../tools/cad/)) |
 

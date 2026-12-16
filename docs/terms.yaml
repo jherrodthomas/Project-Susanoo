@@ -4,6 +4,21 @@
 # architecture/item-definition.yaml. Keep meanings short and plain; a reader should not need another page.
 
 abbreviations:
+  ASA: acrylonitrile styrene acrylate, a weather-resistant printing plastic
+  CFR: US Code of Federal Regulations
+  CNC: computer numerical control, machining driven by a program
+  CO: carbon monoxide
+  FAA: US Federal Aviation Administration
+  GIF: Graphics Interchange Format, an animated picture
+  IR-LOCK: infrared beacon and sensor maker, supported by PX4
+  LFP: lithium iron phosphate battery chemistry
+  MP4: video file format
+  NIOSH: US National Institute for Occupational Safety and Health
+  OpenCV: open-source computer vision library
+  RMS: root mean square, a kind of average
+  RTK: real-time kinematic satellite positioning, accurate to centimetres
+  UHMW-PE: ultra-high-molecular-weight polyethylene, a low-friction plastic
+  UL: UL Solutions, a product safety testing organisation
   DIA: development interface agreement between customer and supplier (ISO 26262-8)
   SAS: Software Accomplishment Summary (DO-178C)
   SIL: safety integrity level, SIL 1–4 (IEC 61508)
@@ -268,6 +283,20 @@ class_labels:
 # Words written in capitals that are ordinary words (figure banners, emphasis), names, roman numerals and code
 # identifiers: not abbreviations.
 not_terms:
+  - CROSS-SLOPE  # a file name (cad/cl06c/power-pack/CROSS-SLOPE.md)
+  # makers and model numbers in the CL-06C power pack sources (cad/cl06c/power-pack)
+  - CM200
+  - CM200DX
+  - D1105-K
+  - D1105-K-E4
+  - D902-K-E4
+  - EMRAX
+  - FPG
+  - H340AJ
+  - JCB
+  - JLG
+  - T7X
+  - V1505-E3B
   # element banners in the task-relation figures (tools/readme/task_relations.py)
   - IDENTIFY
   - LIFE-CYCLE

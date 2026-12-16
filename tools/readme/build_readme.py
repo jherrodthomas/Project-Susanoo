@@ -98,19 +98,19 @@ def stats(d: dict) -> dict:
 
 
 # ================================================================ banner
-RENDERS = ROOT / "cad/renders/blender"
+RENDERS = ROOT / "cad/cl06c/renders"
 
 
 def banner(s: dict) -> str:
-    """Hero banner from the CAD: the CL-05 reference layout as rendered from its own meshes (cad/, SUS-CAD-001),
-    standing in the centre, kneeling for egress and in military livery on the right; title and chips on the left.
-    The height chip is read from cad/metrics.json. Renders, not AI concept art: the front page shows the CAD."""
+    """Hero banner from the CAD: the proposed CL-06C redesign as rendered from its own meshes (cad/cl06c/), standing in
+    the centre, kneeling for boarding and launching its drone on the right; title and chips on the left.
+    The height chip is read from cad/cl06c/metrics.json. Renders, not AI concept art: the front page shows the CAD."""
     import base64
 
     def jpg(name: str) -> str:
         return "data:image/jpeg;base64," + base64.b64encode((RENDERS / name).read_bytes()).decode()
 
-    height = json.loads((ROOT / "cad/metrics.json").read_text())["concepts"]["CL-05"]["height_m"]
+    height = json.loads((ROOT / "cad/cl06c/metrics.json").read_text())["height_m"]
     W, H, BG, AMBER = 1200, 400, "#0F1418", "#F2B705"
     hx, hw = 400, 470                      # hero render
     sx, sw_, sh = 878, 314, 192            # side renders
@@ -123,11 +123,11 @@ def banner(s: dict) -> str:
            f'<clipPath id="s1"><rect x="{sx}" y="6" width="{sw_}" height="{sh}" rx="4"/></clipPath>'
            f'<clipPath id="s2"><rect x="{sx}" y="202" width="{sw_}" height="{sh}" rx="4"/></clipPath></defs>',
            fk.rect(0, 0, W, H, fill=BG, stroke="none", rx=0, sw=0),
-           f'<image href="{jpg("CL-05-hero.jpg")}" x="{hx}" y="0" width="{hw}" height="{H}" '
+           f'<image href="{jpg("CL-06C-hero.jpg")}" x="{hx}" y="0" width="{hw}" height="{H}" '
            'preserveAspectRatio="xMidYMid slice" clip-path="url(#hero)"/>',
            fk.rect(hx, 0, hw, H, fill="url(#fade)", stroke="none", rx=0, sw=0)]
-    for cid, y, name, tag in (("s1", 6, "CL-05-kneel.jpg", "Kneel for egress · ladder deployed"),
-                              ("s2", 202, "CL-05-hero-military.jpg", "Military livery · unarmed")):
+    for cid, y, name, tag in (("s1", 6, "CL-06C-kneel.jpg", "Kneeling · canopy open, ladder down"),
+                              ("s2", 202, "CL-06C-launch.jpg", "Drone launch from the roof")):
         out.append(f'<image href="{jpg(name)}" x="{sx}" y="{y}" width="{sw_}" height="{sh}" '
                    f'preserveAspectRatio="xMidYMid slice" clip-path="url(#{cid})"/>')
         tw = fk.text_w(tag, 10.5) + 14
@@ -141,7 +141,7 @@ def banner(s: dict) -> str:
                             "dockable observation UAV (SUS-A1), developed",
                             "simulation-first as Product Development as Code."]):
         out.append(fk.text(x, 168 + 21.5 * i, ln, size=15.5, fill="#C4CED6"))
-    chips = ["Reference layout CL-05", f"{height:.1f} m · reverse-jointed", "Unarmed", "MIL-STD-882E"]
+    chips = ["Proposed layout CL-06C", f"{height:.1f} m · reverse-jointed", "Unarmed", "MIL-STD-882E"]
     cx, cy = x, 250
     for c in chips:
         w = fk.text_w(c, 12) + 20
@@ -153,8 +153,8 @@ def banner(s: dict) -> str:
     for i, ln in enumerate(["Concept renders from the project CAD (placeholder",
                             "geometry, not a design) · CC BY 4.0"]):
         out.append(fk.text(x, H - 33 + 15 * i, ln, size=10.5, fill="#8A98A3"))
-    svg = fk.svg(W, H, "Project Susanoo", "Human-piloted bipedal walker with a dockable observation UAV: the CL-05 "
-                 "reference layout rendered from the project CAD.", out)
+    svg = fk.svg(W, H, "Project Susanoo", "Human-piloted bipedal walker with a dockable observation UAV: the proposed "
+                 "CL-06C layout rendered from its CAD.", out)
     return svg.replace(fk.rect(0, 0, W, H, fill="#FFFFFF", stroke="none", rx=0, sw=0), "", 1)
 
 
