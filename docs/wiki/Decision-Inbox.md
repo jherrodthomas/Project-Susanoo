@@ -24,7 +24,7 @@ Questions only the project lead can decide, from `decisions/register.yaml`. Answ
 | FHA | functional hazard analysis (MIL-STD-882E Task 208; also ARP4761A aircraft FHA) |
 | ID | identifier |
 | ISO | International Organization for Standardization (ISO 12100 machinery risk, ISO 13849 control safety, ISO 26262 road vehicles) |
-| JSSSEH-IG | Joint Software Systems Safety Engineering Handbook Implementation Guide, the guide for the software safety tasks behind each level of rigor (DQ-030) |
+| JSSSEH-IG | Joint Software Systems Safety Engineering Handbook Implementation Guide, the guide for the software safety tasks behind each level of rigor (DQ-031) |
 | MIL-STD-882E | US DoD Standard Practice for System Safety (11 May 2012, base edition) |
 | MuJoCo | Multi-Joint dynamics with Contact, the physics engine for the level-2 walker model |
 | PDaC | Product Development as Code |
@@ -44,7 +44,7 @@ All terms: [abbreviations and record codes](https://github.com/jherrodthomas/Pro
 </details>
 <!-- terms:end -->
 
-Status: open 0, queued 0, answered 2, applied 28, withdrawn 0
+Status: open 0, queued 0, answered 2, applied 29, withdrawn 0
 
 ## Decided
 
@@ -80,3 +80,4 @@ Status: open 0, queued 0, answered 2, applied 28, withdrawn 0
 | DQ-028 | Level 2 cannot walk the loaded carry up a 10° slope within the knee torque. What should be done about it now? | Keep the knee at 26.5 kN m and treat the result as provisional | lead | 2026-11-14 | applied | `sim/mujoco/terrain.py`, `sim/results/l2-terrain.md` |
 | DQ-029 | How should level 2 walk the sheet 3 terrain course, so the sheet can show the walk with dynamics? | A 3D MuJoCo model of the CL-05 links walking the course under a drafted controller | claude | 2026-11-14 | applied | `sim/mujoco/terrain.py`, `sim/mujoco/terrain.yaml`, `sim/results/l2-terrain.md`, `docs/3d/assets/sus-m1-terrain-physics.js`, `sim/scenes3d/sheet_terrain.js`, `sim/tests/test_terrain_l2.py` |
 | DQ-030 | Should the level-2 terrain walk use the new balance layer as its controller? | Use the balance layer in the project's controller | lead | 2026-12-15 | applied | `sim/mujoco/balance.py`, `sim/mujoco/terrain.py`, `sim/mujoco/terrain.yaml`, `sim/results/l2-terrain.md`, `docs/3d/assets/sus-m1-terrain-physics.js`, `sim/tests/test_terrain_l2.py` |
+| DQ-031 | Should the Joint Software Systems Safety Engineering Handbook Implementation Guide (JSSSEH-IG) be adopted as the guide for the software safety tasks? | Add JSSSEH-IG as an applicable guide | lead | 2026-11-16 | applied | `framework/standards-applicability.md`, `standards/tailoring/mil-std-882e.yaml`, `docs/wiki/MIL-STD-882E-Software-Safety.md`, `docs/terms.yaml` |

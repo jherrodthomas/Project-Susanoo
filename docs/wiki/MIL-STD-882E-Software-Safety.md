@@ -10,7 +10,7 @@
 | DoD | US Department of Defense |
 | DQ-nnn | decision question for the project lead (decisions/register.yaml) |
 | HMI | human-machine interface |
-| JSSSEH-IG | Joint Software Systems Safety Engineering Handbook Implementation Guide, the guide for the software safety tasks behind each level of rigor (DQ-030) |
+| JSSSEH-IG | Joint Software Systems Safety Engineering Handbook Implementation Guide, the guide for the software safety tasks behind each level of rigor (DQ-031) |
 | MIL-STD-882E | US DoD Standard Practice for System Safety (11 May 2012, base edition) |
 | PX4 | PX4 Autopilot, the open-source flight-control software candidate for SUS-A1 |
 | RTCA | RTCA, Inc., publisher of DO-178C and DO-254 |
@@ -39,6 +39,6 @@ Walker motion, protective stop, pilot HMI, docking interlocks, integrated comman
 8. Reassess after changes and anomalies.
 
 ## Level of rigor and JSSSEH-IG
-The level of rigor for each safety-significant software function follows MIL-STD-882E Table V from its software criticality index (SwCI). The tasks behind each level follow the **Joint Software Systems Safety Engineering Handbook Implementation Guide (JSSSEH-IG)**, adopted as an applicable guide by lead decision DQ-030 (2026-11-16). The mapping from SwCI to the five tasks every SSF record carries (requirements, architecture, design and code analysis, and safety-specific testing) is in `standards/tailoring/mil-std-882e.yaml` (`software_lor_guide`). The JSSSEH-IG activity for each task is filled in once the edition held is confirmed. The mapping is proposed, not approved.
+The level of rigor for each safety-significant software function follows MIL-STD-882E Table V from its software criticality index (SwCI). The tasks behind each level follow the **Joint Software Systems Safety Engineering Handbook Implementation Guide (JSSSEH-IG)**, adopted as an applicable guide by lead decision DQ-031 (2026-11-16). The mapping from SwCI to the five tasks every SSF record carries (requirements, architecture, design and code analysis, and safety-specific testing) is in `standards/tailoring/mil-std-882e.yaml` (`software_lor_guide`). The JSSSEH-IG activity for each task is filled in once the edition held is confirmed. The mapping is proposed, not approved.
 
 **Output:** software safety assessment, requirements, verification evidence, discrepancies and residual-risk links. **Status:** process guidance, not completed assurance.

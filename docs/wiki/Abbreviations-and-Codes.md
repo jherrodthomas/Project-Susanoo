@@ -138,7 +138,7 @@ Every abbreviation, acronym and record code used on the Susanoo pages and figure
 | JPEG | Joint Photographic Experts Group, the compressed image format of the renders and photographs |
 | JSON | JavaScript Object Notation, a data file format |
 | JSSSEH | Joint Software Systems Safety Engineering Handbook (DoD software safety handbook) |
-| JSSSEH-IG | Joint Software Systems Safety Engineering Handbook Implementation Guide, the guide for the software safety tasks behind each level of rigor (DQ-030) |
+| JSSSEH-IG | Joint Software Systems Safety Engineering Handbook Implementation Guide, the guide for the software safety tasks behind each level of rigor (DQ-031) |
 | KB | kilobyte, a file size of 1,024 bytes |
 | L00 | link-resolution validator rule (L00) |
 | LFM | latent fault metric (ISO 26262-5) |
@@ -386,7 +386,7 @@ All terms: [abbreviations and record codes](https://github.com/jherrodthomas/Pro
 | JPEG | Joint Photographic Experts Group, the compressed image format of the renders and photographs |
 | JSON | JavaScript Object Notation, a data file format |
 | JSSSEH | Joint Software Systems Safety Engineering Handbook (DoD software safety handbook) |
-| JSSSEH-IG | Joint Software Systems Safety Engineering Handbook Implementation Guide, the guide for the software safety tasks behind each level of rigor (DQ-030) |
+| JSSSEH-IG | Joint Software Systems Safety Engineering Handbook Implementation Guide, the guide for the software safety tasks behind each level of rigor (DQ-031) |
 | KB | kilobyte, a file size of 1,024 bytes |
 | LFM | latent fault metric (ISO 26262-5) |
 | LOR | level of rigor (software safety tasks, MIL-STD-882E 4.4) |

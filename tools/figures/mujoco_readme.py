@@ -354,7 +354,10 @@ def terrain_section(t: dict | None) -> list[str]:
         f"[`terrain.py`](terrain.py) walks CL-05 as a 3D multibody over the sheet 3 terrain course under a drafted "
         f"controller ([`terrain.yaml`](terrain.yaml)), unloaded and carrying {t['load_kg']:,} kg, {t['cycles']} cycles "
         f"of {t['cycle_s']:g} s each, with the level-2 torque limits (hip {lim['hip']:g}, knee {lim['knee']:g}, ankle "
-        f"{lim['ankle']:g} kN m). {sum(1 for r in ran if r['walked'])} of {len(ran)} runs walk the course; each fall "
+        f"{lim['ankle']:g} kN m)"
+        + (", with the balance layer of [`balance.py`](balance.py) (footholds, catching steps, stance torques; lead "
+           "decision DQ-030)" if (FOLDER / "balance.py").exists() else "")
+        + f". {sum(1 for r in ran if r['walked'])} of {len(ran)} runs walk the course; each fall "
         f"is attributed to the controller or a joint torque limit in [`l2-terrain.md`](../results/l2-terrain.md). "
         "A drafted controller on concept geometry: not validation of the walk.\n",
         "| Terrain | Load | Outcome | Max tilt (°) | Max slip (m) | Torque use hip / knee / ankle |",
@@ -434,6 +437,8 @@ def readme(d: dict, specs: list[dict]) -> str:
         "| [`sizing.py`](sizing.py), [`sizing.yaml`](sizing.yaml) | Joint torque sizing (SZ-01) | code, hand-written |",
         *(["| [`terrain.py`](terrain.py), [`terrain.yaml`](terrain.yaml) | CL-05 as a 3D multibody walking the sheet 3 "
            "terrain course | code, hand-written |"] if tw else []),
+        *(["| [`balance.py`](balance.py) | Balance layer of the terrain walk: foothold support, catching steps and "
+           "stance torques | code |"] if (FOLDER / "balance.py").exists() else []),
         *(["| [`numerics.py`](numerics.py) | Pins the floating-point code paths (one OpenBLAS kernel and thread, no "
            "AVX-512 loops in NumPy) so a terrain run gives the same numbers on every x86-64 CPU | code |"]
           if (FOLDER / "numerics.py").exists() else []),

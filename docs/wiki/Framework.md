@@ -27,7 +27,7 @@
 | G0–G7 | lifecycle gate (G0 concept to G7 change and sustainment) |
 | IEC | International Electrotechnical Commission (IEC 61508 functional safety) |
 | ISO | International Organization for Standardization (ISO 12100 machinery risk, ISO 13849 control safety, ISO 26262 road vehicles) |
-| JSSSEH-IG | Joint Software Systems Safety Engineering Handbook Implementation Guide, the guide for the software safety tasks behind each level of rigor (DQ-030) |
+| JSSSEH-IG | Joint Software Systems Safety Engineering Handbook Implementation Guide, the guide for the software safety tasks behind each level of rigor (DQ-031) |
 | MIL-HDBK-516 | US DoD airworthiness certification criteria handbook |
 | MIL-STD-1472 | US DoD design criteria for human engineering |
 | MIL-STD-461 | US DoD electromagnetic interference requirements |

@@ -24,7 +24,7 @@
 | FTA | fault tree analysis |
 | IEC | International Electrotechnical Commission (IEC 61508 functional safety) |
 | ISO | International Organization for Standardization (ISO 12100 machinery risk, ISO 13849 control safety, ISO 26262 road vehicles) |
-| JSSSEH-IG | Joint Software Systems Safety Engineering Handbook Implementation Guide, the guide for the software safety tasks behind each level of rigor (DQ-030) |
+| JSSSEH-IG | Joint Software Systems Safety Engineering Handbook Implementation Guide, the guide for the software safety tasks behind each level of rigor (DQ-031) |
 | MIL-HDBK-516 | US DoD airworthiness certification criteria handbook |
 | MIL-STD-1472 | US DoD design criteria for human engineering |
 | MIL-STD-461 | US DoD electromagnetic interference requirements |
@@ -56,7 +56,7 @@ All terms: [abbreviations and record codes](https://github.com/jherrodthomas/Pro
 | MIL-STD-1472 | Tailored | Pilot ergonomics, controls, alerts, ingress/egress |
 | SAE ARP4754B | Core-method for UAV | SUS-A1 aircraft/system development |
 | SAE ARP4761A | Core-method for UAV | SUS-A1 FHA, PSSA, SSA, FMEA, FTA and CCA |
-| JSSSEH-IG (edition to be confirmed) | Tailored | Software safety tasks behind the MIL-STD-882E 4.4 level of rigor for each SwCI (lead decision DQ-030); mapped in the tailoring, `software_lor_guide` |
+| JSSSEH-IG (edition to be confirmed) | Tailored | Software safety tasks behind the MIL-STD-882E 4.4 level of rigor for each SwCI (lead decision DQ-031); mapped in the tailoring, `software_lor_guide` |
 | DO-178C / DO-254 | Conditional | Airborne software and electronic hardware assurance |
 | DO-330/331/332/333 | Conditional | Tool qualification or applicable software supplements |
 | MIL-STD-810H | Tailored | Walker/UAV environmental test planning |

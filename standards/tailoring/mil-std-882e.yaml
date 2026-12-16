@@ -78,7 +78,7 @@ id_patterns:
 
 # 5.2 task selection. disposition: selected | conditional | not-selected | not-applicable.
 # 4.4.2 and Table V: the level of rigor (LOR) for each software criticality index (SwCI), and the guide that defines the
-# tasks behind it. Lead decision DQ-030 (2026-11-16): JSSSEH-IG is the applicable guide. The Table V text below is
+# tasks behind it. Lead decision DQ-031 (2026-11-16): JSSSEH-IG is the applicable guide. The Table V text below is
 # paraphrased; confirm it against the controlled standard. The JSSSEH-IG activity for each task is left to be filled
 # from the edition held: none is invented here.
 software_lor_guide:
@@ -86,7 +86,7 @@ software_lor_guide:
   title: Joint Software Systems Safety Engineering Handbook Implementation Guide
   edition: null            # to be confirmed by the lead
   status: proposed
-  decision: DQ-030
+  decision: DQ-031
   owner: ROLE-SWL
   # The five LOR task keys used by every SSF record (safety/software/SSF-*.yaml, lor:).
   tasks: [requirements_analysis, architecture_analysis, design_analysis, code_analysis, safety_specific_testing]
