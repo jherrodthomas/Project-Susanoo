@@ -199,22 +199,14 @@ Proposal rationale: Preliminary. Ankle 1.5 m g L_foot at full supply (0.6 m g L_
 
 | Output | Destination |
 |---|---|
-| Cross-check and sizing results | [`sim/results/`](../results/) |
-| Draft torque values | [Requirement register](../../requirements/README.md) (SYS-016), actuation trade TS-001 |
-
-## Folder contents
-
-| Item | Description | State |
-|---|---|---|
-| [`model.py`](model.py) | Builds the MuJoCo model (MJCF) from the specs | code |
-| [`l2.py`](l2.py) | Runs a case on the level-2 model | code |
-| [`crosscheck.py`](crosscheck.py), [`crosscheck.yaml`](crosscheck.yaml) | Level 1 against level 2 | code, hand-written |
-| [`sizing.py`](sizing.py), [`sizing.yaml`](sizing.yaml) | Joint torque sizing (SZ-01) | code, hand-written |
-| [`terrain.py`](terrain.py), [`terrain.yaml`](terrain.yaml) | CL-05 as a 3D multibody walking the sheet 3 terrain course | code, hand-written |
-| [`numerics.py`](numerics.py) | Pins the floating-point code paths (one OpenBLAS kernel and thread, no AVX-512 loops in NumPy) so a terrain run gives the same numbers on every x86-64 CPU | code |
-| [`requirements.txt`](requirements.txt) | Pinned MuJoCo | hand-written |
-| [`WalkerL2.sysml`](WalkerL2.sysml) | The level-2 walker as SysML | generated |
-| [`figures/`](figures/) | Generated SVG figures (do not edit) | generated |
-| `README.md` | This page | generated |
-
-<!-- END GENERATED: content below this line is human-authored and preserved -->
+| [`balance.py`](balance.py) |  |
+| [`crosscheck.py`](crosscheck.py) |  |
+| [`crosscheck.yaml`](crosscheck.yaml) | Level-1 (sim/plant/walker.py) vs level-2 (sim/mujoco/l2.py) cross-check. Every case runs on both models; the |
+| [`l2.py`](l2.py) |  |
+| [`model.py`](model.py) |  |
+| [`numerics.py`](numerics.py) |  |
+| [`requirements.txt`](requirements.txt) |  |
+| [`sizing.py`](sizing.py) |  |
+| [`sizing.yaml`](sizing.yaml) | Ankle and knee torque against supply loss on a slope |
+| [`terrain.py`](terrain.py) |  |
+| [`terrain.yaml`](terrain.yaml) | Level-2 terrain walk (sim/mujoco/terrain.py): CL-05 as a 3D multibody in MuJoCo walking the terrain course of sheet 3 |

@@ -625,22 +625,25 @@ decisions:
     sources: [cad/links.json, sim/spec/walker_l2.yaml, sim/scenes3d/terrain.yaml, sim/results/l2-terrain.md]
 
   - id: DQ-030
-    question: Should the Joint Software Systems Safety Engineering Handbook Implementation Guide (JSSSEH-IG) be adopted as the guide for the software safety tasks?
+    question: Should the level-2 terrain walk use the new balance layer as its controller?
     context: >-
-      MIL-STD-882E 4.4 and Table V assign each safety-significant software function a level of rigor from its software
-      criticality index, but do not spell out the tasks behind each level. **No file in the repository cited JSSSEH or
-      JSSSEH-IG, and the five level-of-rigor tasks on SSF-001 to SSF-008 (all not started) had no defined method.**
+      The drafted controller fell on the 0.2 m ledges and on the ±0.12 m rubble, with every torque limit raised too, so the
+      falls were its own and said nothing about CL-05. **With the balance layer every run of the course walks, and 420
+      walks with small random changes to mass, balance point and friction had no fall** (20 per terrain and load: flat, 10°
+      and 20° up, down and across, ledges unloaded, the course's rubble and random rubble of the same height). It re-aims
+      steps to catch the suit, settles the feet on the ground they find, keeps the hips 10 cm lower and limits the
+      joint-speed command. It is given the true body motion, contact forces and ground; sensor noise, delay and mapping
+      error are not modelled. Synthetic, no evidence credit.
     options:
-      - {key: applicable, title: Add JSSSEH-IG as an applicable guide, detail: "Listed in the standards applicability; the tailoring maps each SwCI to the Table V tasks, with the JSSSEH-IG activities for each task to be filled in from the edition held. Draft, for the lead's review."}
-      - {key: reference, title: List it as reference only, detail: "Named in the standards applicability as guidance; no mapping to the records yet."}
-      - {key: none, title: Leave it out, detail: "The level-of-rigor tasks stay generic."}
-    recommendation: applicable
+      - {key: adopt, title: Use the balance layer in the project's controller, detail: "The course walks, so a fall says more about CL-05 than about the controller. The unloaded walk takes the loaded walk's 0.7 m stride (about 30% slower) except on ledges, and a run takes longer to compute."}
+      - {key: keep, title: Keep the old controller and the layer as a separate study, detail: "No change; ledges and rubble stay falls of the controller."}
+    recommendation: adopt
     reversibility: easy
-    blocks: [level-of-rigor tasks on SSF-001 to SSF-008]
-    gate: G1
+    blocks: [level-2 ledge and rubble runs]
+    gate: G2
     decider: lead
     status: applied
-    asked: 2026-11-16
-    answer: {choice: applicable, by: lead, at: 2026-11-16, via: chat, note: "add it as an applicable guide"}
-    applied_in: [framework/standards-applicability.md, standards/tailoring/mil-std-882e.yaml, docs/wiki/MIL-STD-882E-Software-Safety.md, docs/terms.yaml]
-    sources: [standards/mil-std-882e/model.yaml, safety/software/, safety/mil-std-882e/software-safety/README.md]
+    asked: 2026-12-15
+    answer: {choice: adopt, by: lead, at: 2026-12-15, via: chat, note: "put the balance layer into the real controller"}
+    applied_in: [sim/mujoco/balance.py, sim/mujoco/terrain.py, sim/mujoco/terrain.yaml, sim/results/l2-terrain.md, docs/3d/assets/sus-m1-terrain-physics.js, sim/tests/test_terrain_l2.py]
+    sources: [sim/results/l2-terrain.md, sim/mujoco/terrain.yaml, sim/scenes3d/terrain.yaml]

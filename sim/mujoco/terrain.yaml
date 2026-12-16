@@ -6,19 +6,51 @@
 # walk is named; if not, the fall is the controller's, not a finding about CL-05. Synthetic, no evidence credit.
 schema: susanoo/sim-l2-terrain/v0.1
 id: L2-TERRAIN-001
-cycles: 4                    # walk cycles per run, after standing still and before stopping
+cycles: 6                    # walk cycles per run, after standing still and before stopping
 stand_s: 1.5                 # standing before the first step, s
 hold_s: 1.5                  # standing after the last step, s
 pattern_dt_s: 0.01           # walking-pattern and control-update step, s (the integrator runs at timestep_s)
 preview_s: 1.6               # ZMP preview horizon, s
 log_hz: 25                   # frames kept for the page
 foothold_shift_m: 0.35       # largest move of a footprint along the walk to find a flat foothold
-gains:                       # joint PD (N m/rad, N m s/rad), torso attitude on the stance hips, capture-point feedback
+gains:                       # joint PD (N m/rad, N m s/rad), torso attitude on the stance hips, capture-point feedback, twist
   kp: 150000
   kd: 15000
   kt: 300000
   kdt: 60000
-  kxi: 1.0
+  kxi: 2.0
+  kyaw: 30000                # both feet down: pushed fore and aft against a twist of the body, N m/rad
+balance:                     # sim/mujoco/balance.py
+  crouch_m: 0.10             # hips lower than the CAD's walk, so a leg is never nearly straight on a side slope
+  joint_speed_max_rad_s: 6   # limit of the joint-speed command; without it the planned knee speed spikes near a straight leg
+  ground_width_m: 8.0        # ground simulated across the track, so a catching step lands on it
+  level_steps: 45            # body height: the mean of the footholds smoothed over this many pattern steps each side
+  follow: 0.1                # share of the body's drift from its path taken into the path, per pattern step
+  leg_max: 0.97              # body lowered where a leg would stretch past this share of its length
+  footholds:
+    touch_m: 0.006           # sole this close to the ground counts as support
+    steady_m: 0.15           # a best-bearing foothold is kept if its support reaches this far around the load
+    level_rad: 0.12          # and it is tilted less than this
+    slope_max: 0.45          # steepest sole slope taken
+    load_at_m: [-0.24, -0.18, -0.12, -0.06, 0.0, 0.06, 0.12, 0.18, 0.24, 0.30]   # load points tried, ahead of the ankle
+    centre_cost: 0.05        # margin given up per metre of load point away from mid-foot
+    tilt_cost: 0.3           # margin given up per unit of sole slope, m
+  feel:
+    seat_steps: 12           # pattern steps under load after which a foot counts as seated
+    turn_rad: 0.15           # how far the target of a seated foot may turn after that
+    reach_m: 0.15            # how far a foot that finds no ground reaches down
+    reach_m_s: 0.4           # and how fast
+  catch:
+    start_m: 0.15            # capture-point drift from the plan that re-aims a step
+    most_m: 0.6              # largest re-aim
+    keep: 0.4                # part of a step's offset kept by the next one
+    width_m: [0.7, 1.6]      # feet apart, nearest and furthest
+    ahead_m: [-0.5, 0.8]     # swinging foot ahead of the stance foot, least and most
+    tilt_cost: 0.3           # choosing a landing: support margin given up per radian of tilt, m
+    miss_cost: 0.35          # and per metre away from where the pressure point is needed
+  shift:
+    feet_m: 0.6              # largest pressure-point correction with both feet down, shared by moving weight
+    ankle_m: [0.45, 0.3]     # and the part the ankles may do, along and across
 fall:                        # a run ends 1 s after the first of these
   tilt_deg: 30               # torso roll or pitch
   drop_m: 0.8                # torso below its reference

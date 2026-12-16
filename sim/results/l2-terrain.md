@@ -22,7 +22,7 @@ All terms: [abbreviations and record codes](https://github.com/jherrodthomas/Pro
 | evidence credit | none (no approved fidelity case) |
 | simulator | sim/mujoco/terrain.py (MuJoCo 3.3.5), settings sim/mujoco/terrain.yaml |
 | plant spec | sim/spec/walker.yaml digest `ce8f2beafd0f` |
-| scenario | CL-05 walking the sheet 3 terrain course, 4 cycles of 1.2 s, unloaded and carrying 890 kg (the CAD's margin-peak load) |
+| scenario | CL-05 walking the sheet 3 terrain course, 6 cycles of 1.2 s, unloaded and carrying 890 kg (the CAD's margin-peak load) |
 | purpose | how the drafted walk behaves with dynamics, contact and torque limits; not validation against hardware |
 
 ## Runs
@@ -31,33 +31,31 @@ Torque limits: hip 40, knee 94, ankle 40.5 kN m (sim/spec/walker_l2.yaml). Torqu
 
 | Terrain | Load | Outcome | Max tilt (°) | Max slip (m) | Peak contact force, instantaneous (kN) | Torque use hip / knee / ankle | At limit hip / knee / ankle (%) |
 |---|---|---|---|---|---|---|---|
-| Flat | unloaded | walked | 2.4 | 0.028 | 92.6 (weight 45.0) | 0.89 / 0.24 / 0.63 | 0.0 / 0.0 / 0.0 |
-| Uphill 5° | unloaded | walked | 2.5 | 0.019 | 1276.0 (weight 45.0) | 0.89 / 0.5 / 0.6 | 0.0 / 0.0 / 0.0 |
-| Uphill 10° | unloaded | walked | 2.9 | 0.023 | 148.4 (weight 45.0) | 1.0 / 1.0 / 0.92 | 0.2 / 0.1 / 0.0 |
-| Uphill 15° | unloaded | walked | 3.4 | 0.024 | 488.8 (weight 45.0) | 1.0 / 1.0 / 1.0 | 0.7 / 0.4 / 0.2 |
-| Uphill 20° | unloaded | walked | 3.2 | 0.029 | 380.7 (weight 45.0) | 1.0 / 1.0 / 1.0 | 1.5 / 0.9 / 0.3 |
-| Downhill 10° | unloaded | walked | 3.1 | 0.048 | 1036.7 (weight 45.0) | 1.0 / 1.0 / 1.0 | 1.3 / 1.0 / 0.5 |
-| Downhill 20° | unloaded | walked | 5.7 | 0.081 | 535.7 (weight 45.0) | 1.0 / 1.0 / 1.0 | 1.5 / 1.5 / 1.5 |
-| Cross-slope 10° | unloaded | walked | 2.0 | 0.019 | 62.1 (weight 45.0) | 0.93 / 0.26 / 0.62 | 0.0 / 0.0 / 0.0 |
-| Cross-slope 20° | unloaded | walked | 2.6 | 0.037 | 395.0 (weight 45.0) | 0.97 / 0.54 / 0.95 | 0.0 / 0.0 / 0.0 |
-| Ledges 0.2 m | unloaded | **fell** at 5.0 s (drop); falls with every torque limit x10: a limit of the drafted controller, not a finding about CL-05 | 26.0 | 0.121 | 2219.1 (weight 45.0) | 1.0 / 1.0 / 1.0 | 6.8 / 3.0 / 4.5 |
-| Rubble ±0.12 m | unloaded | **fell** at 4.03 s (tilt); falls with every torque limit x10: a limit of the drafted controller, not a finding about CL-05 | 30.1 | 0.128 | 154.0 (weight 45.0) | 1.0 / 1.0 / 1.0 | 1.5 / 0.2 / 5.2 |
-| Flat | loaded | walked | 2.3 | 0.02 | 130.6 (weight 53.7) | 1.0 / 0.33 / 0.4 | 0.0 / 0.0 / 0.0 |
-| Uphill 5° | loaded | walked | 2.5 | 0.019 | 195.9 (weight 53.7) | 1.0 / 0.33 / 0.41 | 0.0 / 0.0 / 0.0 |
-| Uphill 10° | loaded | walked | 2.7 | 0.016 | 461.8 (weight 53.7) | 1.0 / 0.66 / 0.65 | 0.1 / 0.0 / 0.0 |
-| Uphill 15° | loaded | walked | 2.9 | 0.019 | 195.8 (weight 53.7) | 1.0 / 1.0 / 1.0 | 0.2 / 0.2 / 0.1 |
-| Uphill 20° | loaded | walked | 3.2 | 0.018 | 206.8 (weight 53.7) | 1.0 / 1.0 / 1.0 | 0.5 / 0.3 / 0.2 |
-| Downhill 10° | loaded | walked | 2.7 | 0.028 | 1068.6 (weight 53.7) | 1.0 / 1.0 / 1.0 | 0.6 / 0.6 / 0.5 |
-| Downhill 20° | loaded | walked | 5.0 | 0.049 | 4416.0 (weight 53.7) | 1.0 / 1.0 / 1.0 | 1.7 / 1.6 / 1.2 |
-| Cross-slope 10° | loaded | walked | 2.0 | 0.022 | 261.1 (weight 53.7) | 1.0 / 0.35 / 0.49 | 0.1 / 0.0 / 0.0 |
-| Cross-slope 20° | loaded | walked | 2.2 | 0.058 | 217.1 (weight 53.7) | 1.0 / 0.73 / 0.74 | 0.1 / 0.0 / 0.0 |
+| Flat | unloaded | walked | 0.8 | 0.064 | 127.8 (weight 45.0) | 0.9 / 0.28 / 0.39 | 0.0 / 0.0 / 0.0 |
+| Uphill 5° | unloaded | walked | 0.8 | 0.032 | 214.6 (weight 45.0) | 0.89 / 0.29 / 0.39 | 0.0 / 0.0 / 0.0 |
+| Uphill 10° | unloaded | walked | 0.8 | 0.027 | 520.2 (weight 45.0) | 0.88 / 0.33 / 0.38 | 0.0 / 0.0 / 0.0 |
+| Uphill 15° | unloaded | walked | 0.9 | 0.036 | 246.4 (weight 45.0) | 0.87 / 0.34 / 0.39 | 0.0 / 0.0 / 0.0 |
+| Uphill 20° | unloaded | walked | 1.0 | 0.048 | 803.6 (weight 45.0) | 0.86 / 0.34 / 0.44 | 0.0 / 0.0 / 0.0 |
+| Downhill 10° | unloaded | walked | 0.8 | 0.031 | 358.0 (weight 45.0) | 0.91 / 0.27 / 0.41 | 0.0 / 0.0 / 0.0 |
+| Downhill 20° | unloaded | walked | 1.3 | 0.03 | 349.6 (weight 45.0) | 0.93 / 0.25 / 0.58 | 0.0 / 0.0 / 0.0 |
+| Cross-slope 10° | unloaded | walked | 0.8 | 0.034 | 122.6 (weight 45.0) | 0.93 / 0.3 / 0.41 | 0.0 / 0.0 / 0.0 |
+| Cross-slope 20° | unloaded | walked | 0.9 | 0.045 | 244.3 (weight 45.0) | 0.97 / 0.31 / 0.46 | 0.0 / 0.0 / 0.0 |
+| Ledges 0.2 m | unloaded | walked | 1.9 | 0.04 | 272.4 (weight 45.0) | 0.89 / 0.5 / 0.56 | 0.0 / 0.0 / 0.0 |
+| Rubble ±0.12 m | unloaded | walked | 1.4 | 0.038 | 530.9 (weight 45.0) | 1.0 / 0.46 / 0.65 | 0.1 / 0.0 / 0.0 |
+| Flat | loaded | walked | 0.9 | 0.115 | 214.0 (weight 53.7) | 1.0 / 0.42 / 0.46 | 0.0 / 0.0 / 0.0 |
+| Uphill 5° | loaded | walked | 0.7 | 0.096 | 616.5 (weight 53.7) | 1.0 / 0.4 / 0.47 | 0.0 / 0.0 / 0.0 |
+| Uphill 10° | loaded | walked | 0.7 | 0.035 | 218.0 (weight 53.7) | 1.0 / 0.43 / 0.48 | 0.0 / 0.0 / 0.0 |
+| Uphill 15° | loaded | walked | 0.8 | 0.049 | 230.4 (weight 53.7) | 1.0 / 0.43 / 0.48 | 0.0 / 0.0 / 0.0 |
+| Uphill 20° | loaded | walked | 0.8 | 0.058 | 389.9 (weight 53.7) | 1.0 / 0.44 / 0.54 | 0.0 / 0.0 / 0.0 |
+| Downhill 10° | loaded | walked | 1.2 | 0.041 | 736.4 (weight 53.7) | 1.0 / 0.39 / 0.49 | 0.0 / 0.0 / 0.0 |
+| Downhill 20° | loaded | walked | 1.1 | 0.038 | 308.7 (weight 53.7) | 1.0 / 0.37 / 0.58 | 0.0 / 0.0 / 0.0 |
+| Cross-slope 10° | loaded | walked | 0.7 | 0.088 | 371.4 (weight 53.7) | 1.0 / 0.46 / 0.42 | 0.0 / 0.0 / 0.0 |
+| Cross-slope 20° | loaded | walked | 1.1 | 0.062 | 266.9 (weight 53.7) | 1.0 / 0.44 / 0.53 | 0.0 / 0.0 / 0.0 |
 | Ledges 0.2 m | loaded | not run: the 1.0 m ledge run does not divide the 0.7 m stride (not posed on the kinematic course either) | | | | | |
-| Rubble ±0.12 m | loaded | **fell** at 6.73 s (tilt); falls with every torque limit x10: a limit of the drafted controller, not a finding about CL-05 | 30.1 | 0.413 | 296.8 (weight 53.7) | 1.0 / 1.0 / 1.0 | 5.9 / 0.1 / 0.1 |
+| Rubble ±0.12 m | loaded | walked | 1.4 | 0.043 | 1658.9 (weight 53.7) | 0.95 / 0.54 / 0.48 | 0.0 / 0.0 / 0.0 |
 
 ## Findings
 
-- Ledges 0.2 m, unloaded: falls with every torque limit x10: a limit of the drafted controller, not a finding about CL-05.
-- Rubble ±0.12 m, unloaded: falls with every torque limit x10: a limit of the drafted controller, not a finding about CL-05.
-- Rubble ±0.12 m, loaded: falls with every torque limit x10: a limit of the drafted controller, not a finding about CL-05.
+Every run walked.
 
-The controller, its gains and the foothold rule are AI drafts (I0); masses and inertias are the CAD's placeholder values. A torque finding holds for this gait and controller only: a different gait or controller can need more or less. Findings are for the lead to weigh; nothing here changes a requirement or a hazard.
+The controller, its gains and the foothold rule are AI drafts (I0); masses and inertias are the CAD's placeholder values. A torque finding holds for this gait and controller only: a different gait or controller can need more or less. The controller is given the suit's true motion, contact forces and ground: sensor noise, delay and mapping error are not modelled. Each row is one run, and a walk on rough ground is sensitive to small changes. Findings are for the lead to weigh; nothing here changes a requirement or a hazard.
