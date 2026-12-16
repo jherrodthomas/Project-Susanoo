@@ -43,7 +43,7 @@ All terms: [abbreviations and record codes](https://github.com/jherrodthomas/Pro
 </details>
 <!-- terms:end -->
 
-Status: open 0, queued 0, answered 2, applied 27, withdrawn 0
+Status: open 0, queued 0, answered 2, applied 28, withdrawn 0
 
 ## Decided
 
@@ -78,3 +78,4 @@ Status: open 0, queued 0, answered 2, applied 27, withdrawn 0
 | DQ-027 | Should SUS-M1 stand with a straighter knee so the 26.5 kN m knee clears the envelope, or should the knee torque grow instead? | Keep CL-05's posture and raise the knee to 94 kN m | lead | 2026-11-16 | applied | `sim/spec/walker_l2.yaml`, `sim/mujoco/sizing.yaml`, `requirements/SYS-016.yaml`, `safety/hazards/HAZ-WLK-002.yaml`, `architecture/trades/TS-001.yaml`, `sim/results` |
 | DQ-028 | Level 2 cannot walk the loaded carry up a 10° slope within the knee torque. What should be done about it now? | Keep the knee at 26.5 kN m and treat the result as provisional | lead | 2026-11-14 | applied | `sim/mujoco/terrain.py`, `sim/results/l2-terrain.md` |
 | DQ-029 | How should level 2 walk the sheet 3 terrain course, so the sheet can show the walk with dynamics? | A 3D MuJoCo model of the CL-05 links walking the course under a drafted controller | claude | 2026-11-14 | applied | `sim/mujoco/terrain.py`, `sim/mujoco/terrain.yaml`, `sim/results/l2-terrain.md`, `docs/3d/assets/sus-m1-terrain-physics.js`, `sim/scenes3d/sheet_terrain.js`, `sim/tests/test_terrain_l2.py` |
+| DQ-030 | Should the level-2 terrain walk use the new balance layer as its controller? | Use the balance layer in the project's controller | lead | 2026-12-15 | applied | `sim/mujoco/balance.py`, `sim/mujoco/terrain.py`, `sim/mujoco/terrain.yaml`, `sim/results/l2-terrain.md`, `docs/3d/assets/sus-m1-terrain-physics.js`, `sim/tests/test_terrain_l2.py` |
